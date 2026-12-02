@@ -12,6 +12,8 @@ export const EVENTS_REF = EVENT.commit.slice(0, 7);
 
 /** Until the event is checked in game (live: false), every page is a preview with the scaffolding disclaimer, and every minigame shows. */
 export const PREVIEW = !META.live;
+/** The event is over: the pages stay up as a record, reachable by link, and say so. */
+export const ENDED = META.ended;
 /** The pinned code was written for an earlier event, so its numbers may still change. */
 export const FROM_OLD_CODE = META.sourceEvent !== META.name;
 
@@ -42,11 +44,17 @@ export function SubNav({ page }: { page: string }) {
   );
 }
 
-/** Preview and "old code" notices, shown at the top of every event page. */
+/** "Event over", preview and "old code" notices, shown at the top of every event page. */
 export function Banners() {
-  if (!PREVIEW && !FROM_OLD_CODE) return null;
+  if (!ENDED && !PREVIEW && !FROM_OLD_CODE) return null;
   return (
     <div class="event-banners">
+      {ENDED && (
+        <p class="event-banner ended" role="note">
+          <b>{META.name} has ended.</b> These pages are kept as a record of how the event worked, with the minigame rules, token odds and
+          shop prices as they were while it ran.
+        </p>
+      )}
       {PREVIEW && (
         <p class="event-banner preview" role="note">
           <b>Scaffolding, not verified.</b> Nothing in this section has been checked in game for {META.name} yet, so it is a draft:
@@ -63,6 +71,23 @@ export function Banners() {
       )}
     </div>
   );
+}
+
+/** YYYY-MM-DD as "October 15, 2026", in UTC so the day never shifts with the reader's time zone. */
+export function fmtDate(d: string | null) {
+  if (!d) return null;
+  return new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+/**
+ * The "When" line: which wording fits the dates we have. An ended event is always in the past tense, even without
+ * an end date; otherwise the start date decides between "Starts" and "Started" (UTC, like fmtDate).
+ */
+export function whenKind(dates: { start: string | null; end: string | null }, ended: boolean, now = Date.now()) {
+  if (ended) return dates.start && dates.end ? 'ran' : dates.start ? 'started-ended' : dates.end ? 'ended-on' : 'ended';
+  if (dates.start && dates.end) return 'range';
+  if (!dates.start) return 'unknown';
+  return new Date(`${dates.start}T00:00:00Z`).getTime() <= now ? 'started' : 'starts';
 }
 
 /** Link to a cited place in the event code, for one-off facts outside a write-up. */

@@ -1,5 +1,5 @@
 {
- "commit": "19587d58e7b5849a3ceb4ccf0ef6051336308599",
+ "commit": "e965243d05f2f4acedadaf186e6fb29e6e441125",
  "writeups": {
   "archael-set": {
    "key": "archael-set",
@@ -1978,7 +1978,7 @@
    "use": [
     {
      "text": "Hold the book in your main hand or off hand while you work its job. Every payment and every bit of job XP from that job is multiplied by (1 + boost / 100), so a 5% book turns 100 into 105.",
-     "src": "items/misc/jobs/ArchiveOfAstralisItemNest.kt:75-87, events/item/JobsListeners.kt:36, events/item/JobsListeners.kt:48, util/extensions/PlayerUtil.kt:171-185"
+     "src": "items/misc/jobs/ArchiveOfAstralisItemNest.kt:75-87, events/item/JobsListeners.kt:37, events/item/JobsListeners.kt:49, util/extensions/PlayerUtil.kt:171-185"
     }
    ],
    "numbers": [
@@ -2000,17 +2000,17 @@
     },
     {
      "text": "The plugin checks your armor slots as well as both hands, and checks each slot on its own. So books stack: one in each hand plus one on your head (with /hat) gives 3 boosts that multiply together, for example 5%, 5% and 5% is about 15.8%. Only books for the same job stack on that job.",
-     "src": "events/item/JobsListeners.kt:36, events/item/JobsListeners.kt:48, util/extensions/PlayerUtil.kt:171-185, events/item/ItemListener.kt:88-106"
+     "src": "events/item/JobsListeners.kt:37, events/item/JobsListeners.kt:49, util/extensions/PlayerUtil.kt:171-185, events/item/ItemListener.kt:88-106"
     },
     {
      "text": "The boost multiplies the payment Jobs is about to give you. The Jobs calculator can include your books in its numbers.",
-     "src": "events/item/JobsListeners.kt:39-48"
+     "src": "events/item/JobsListeners.kt:40-49"
     }
    ],
    "quirks": [
     {
      "text": "Books do nothing while mcMMO Tree Feller is active, for any job.",
-     "src": "items/misc/jobs/ArchiveOfAstralisItemNest.kt:64-68, events/item/JobsListeners.kt:35, events/item/JobsListeners.kt:47-49, events/item/ItemListener.kt:210-218"
+     "src": "items/misc/jobs/ArchiveOfAstralisItemNest.kt:64-68, events/item/JobsListeners.kt:36, events/item/JobsListeners.kt:48-50, events/item/ItemListener.kt:210-218"
     }
    ]
   },
@@ -2066,7 +2066,7 @@
    "details": [
     {
      "text": "The window is view-only. Every click inside it is cancelled, so you can't take items out or put items in.",
-     "src": "guis/SnapshotShulkerBoxInventory.kt:25-27, events/GeneralListeners.kt:142-147"
+     "src": "guis/SnapshotShulkerBoxInventory.kt:25-27, events/GeneralListeners.kt:152-157"
     }
    ],
    "quirks": [
@@ -2085,7 +2085,7 @@
    "use": [
     {
      "text": "Right-click while holding it in your main hand to put it on. This only works if your helmet slot is empty. You can also click it into the helmet slot in your inventory.",
-     "src": "items/armor/PrideCrownItem.kt:48, events/GeneralListeners.kt:101-118, events/GeneralListeners.kt:150-162"
+     "src": "items/armor/PrideCrownItem.kt:48, events/GeneralListeners.kt:111-128, events/GeneralListeners.kt:160-172"
     }
    ],
    "numbers": [
@@ -2282,7 +2282,7 @@
    "use": [
     {
      "text": "Right-click while holding it in your main hand to wear it on your head. This only works if your helmet slot is empty.",
-     "src": "items/misc/scale/MiniPoppyItem.kt:50, events/GeneralListeners.kt:101-118"
+     "src": "items/misc/scale/MiniPoppyItem.kt:50, events/GeneralListeners.kt:111-128"
     }
    ],
    "numbers": [
@@ -3352,7 +3352,7 @@
    "use": [
     {
      "text": "Right-click it in your main hand to put it on, if your helmet slot is empty. You can also click it into the helmet slot in your inventory. Right-clicking with it never places the cluster as a block.",
-     "src": "items/armor/helmet/NeptunesCrownItem.kt:27, events/GeneralListeners.kt:101-119, events/GeneralListeners.kt:152-162"
+     "src": "items/armor/helmet/NeptunesCrownItem.kt:27, events/GeneralListeners.kt:111-129, events/GeneralListeners.kt:162-172"
     }
    ],
    "numbers": [
@@ -4710,27 +4710,27 @@
    "use": [
     {
      "text": "Break blocks with it in your main hand.",
-     "src": "items/tools/spade/UndertowSpadeItem.kt:35-50, events/item/Listeners.kt:217-224"
+     "src": "items/tools/spade/UndertowSpadeItem.kt:34-52, events/item/Listeners.kt:237-243"
     }
    ],
    "details": [
     {
-     "text": "You get the block's normal drops for this spade. Anything that doesn't fit in your inventory falls at the block.",
-     "src": "items/tools/spade/UndertowSpadeItem.kt:37-48"
+     "text": "You get the items the block actually drops when it breaks. Anything that doesn't fit in your inventory falls at the block.",
+     "src": "items/tools/spade/UndertowSpadeItem.kt:35-51"
     },
     {
      "text": "Experience orbs aren't touched and still drop on the ground.",
-     "src": "items/tools/spade/UndertowSpadeItem.kt:35-50"
+     "src": "items/tools/spade/UndertowSpadeItem.kt:34-52"
     },
     {
-     "text": "It only acts on breaks that were allowed. If a claim or another plugin cancels the break, nothing happens.",
-     "src": "events/item/Listeners.kt:217-224"
+     "text": "It only acts when a block really broke and dropped something. If a claim or another plugin cancels the break, nothing happens.",
+     "src": "items/tools/spade/UndertowSpadeItem.kt:35-36, events/item/Listeners.kt:237-243"
     }
    ],
    "config": [
     {
-     "text": "The spade switches off the block's own drops and gives you the standard drops directly. Whether extra drops from other plugins (for example mcMMO bonus drops) still appear depends on how those plugins work. Not tested here.",
-     "src": "items/tools/spade/UndertowSpadeItem.kt:37-40"
+     "text": "The spade takes the items from the block's own drop list and gives them to you. Whether extra drops that other plugins add (for example mcMMO bonus drops) end up in your inventory or on the ground depends on how those plugins work. Not tested here.",
+     "src": "items/tools/spade/UndertowSpadeItem.kt:35-40"
     }
    ]
   },
@@ -5025,15 +5025,15 @@
    "summary": "Right-click to hang storm clouds over mobs near where you're looking. For 45 seconds, those mobs take extra damage from players' hits and don't get knocked back. When one dies, its loot rains down from the cloud, sometimes with extra and sometimes swallowed completely.",
    "use": [
     {
-     "text": "Right-click with it in your main hand. It aims at the mob you're looking at (up to 50 blocks), otherwise the block you're looking at (up to 15 blocks), otherwise a point 10 blocks ahead. Every eligible mob within 6 blocks of that spot gets a cloud.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:179-196"
+     "text": "Right-click with it in your main hand. It aims at the mob you're looking at (up to 50 blocks), otherwise the block you're looking at (up to 15 blocks), otherwise a point 10 blocks ahead. Eligible mobs within 6 blocks of that spot get a cloud, up to the 90 nearest to it.",
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:179-199"
     }
    ],
    "numbers": [
     {
      "label": "Cooldown",
      "value": "23 s; only used if at least one mob got a cloud",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:71, items/weapons/scythe/StormveilReaperItem.kt:190-192"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:72, items/weapons/scythe/StormveilReaperItem.kt:193-195"
     },
     {
      "label": "Cloud radius",
@@ -5041,56 +5041,65 @@
      "src": "items/weapons/scythe/StormveilReaperItem.kt:68, items/weapons/scythe/StormveilReaperItem.kt:186"
     },
     {
+     "label": "Most mobs per cast",
+     "value": "90, the nearest to the aimed spot first",
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:69, items/weapons/scythe/StormveilReaperItem.kt:191-192"
+    },
+    {
      "label": "Cloud duration",
      "value": "45 s (900 ticks)",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:69, items/weapons/scythe/StormveilReaperItem.kt:426-443"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:70, items/weapons/scythe/StormveilReaperItem.kt:435-452"
     },
     {
      "label": "Damage bonus",
      "value": "Each hit is multiplied by a random amount between 1x and 2x",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:70, items/weapons/scythe/StormveilReaperItem.kt:296"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:71, items/weapons/scythe/StormveilReaperItem.kt:305"
     },
     {
      "label": "Bounty chance",
      "value": "12%: drops rain down, with the mob's normal loot increased by a random 1.5x-2x",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:75-77, items/weapons/scythe/StormveilReaperItem.kt:319-324, items/weapons/scythe/StormveilReaperItem.kt:379-396"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:76-78, items/weapons/scythe/StormveilReaperItem.kt:328-333, items/weapons/scythe/StormveilReaperItem.kt:388-405"
     },
     {
      "label": "Void chance",
      "value": "10%: all drops are destroyed",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:78, items/weapons/scythe/StormveilReaperItem.kt:325"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:79, items/weapons/scythe/StormveilReaperItem.kt:334"
     },
     {
      "label": "Otherwise",
      "value": "78%: the normal drops rain down from the cloud unchanged",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:326"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:335"
     },
     {
      "label": "Rained drops won't stack for",
      "value": "30 s (600 ticks)",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:81, items/weapons/scythe/StormveilReaperItem.kt:420-421, items/weapons/scythe/StormveilReaperItem.kt:353-359"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:82, items/weapons/scythe/StormveilReaperItem.kt:429-430, items/weapons/scythe/StormveilReaperItem.kt:362-368"
     }
    ],
    "details": [
     {
      "text": "The damage bonus applies to direct hits from any player, with any weapon, not only the Reaper. Arrows and other projectiles don't get it.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:287-298, events/item/Listeners.kt:182-195"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:296-307, events/item/Listeners.kt:182-195"
     },
     {
      "text": "Clouded mobs take no knockback from players' hits.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:300-304, events/item/Listeners.kt:588-597"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:309-313, events/item/Listeners.kt:588-597"
     },
     {
      "text": "The loot effect happens no matter who or what kills a clouded mob.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:62, items/weapons/scythe/StormveilReaperItem.kt:307-328, events/item/Listeners.kt:146-157"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:62, items/weapons/scythe/StormveilReaperItem.kt:316-337, events/item/Listeners.kt:146-157"
     },
     {
      "text": "Rained drops fall one at a time from the cloud, over a small area around where the mob died. XP isn't affected.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:398-423"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:407-432"
     },
     {
      "text": "Only mobs get clouds. Players, armour stands, mobs you can't hurt (for example in a claim), and mobs that already have a cloud are skipped.",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:186-189"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:186-190"
+    },
+    {
+     "text": "Only 12 of the mobs get a visible wisp flying from your hand. The rest get their cloud after the same short delay, without one.",
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:110, items/weapons/scythe/StormveilReaperItem.kt:214-230"
     },
     {
      "text": "In the Pinata world (incu:pinata), right-clicking, the damage bonus and the no-knockback effect are switched off for players standing there, but the loot effect still happens.",
@@ -5100,7 +5109,7 @@
    "quirks": [
     {
      "text": "The tooltip says a cloud may rain double the loot, but the bonus is a random 1.5x to 2x, and it only multiplies items from the mob's normal loot table (not, for example, gear it picked up).",
-     "src": "items/weapons/scythe/StormveilReaperItem.kt:76-77, items/weapons/scythe/StormveilReaperItem.kt:361-396"
+     "src": "items/weapons/scythe/StormveilReaperItem.kt:77-78, items/weapons/scythe/StormveilReaperItem.kt:370-405"
     }
    ]
   },
@@ -5500,7 +5509,7 @@
     },
     {
      "text": "Released fish are marked as coming from a bucket. Fish from this bucket give no Jobs experience or pay.",
-     "src": "items/misc/nests/InfiniteBucketsItemNest.kt:177-182, events/item/JobsListeners.kt:27-44, events/item/JobsListeners.kt:57-59"
+     "src": "items/misc/nests/InfiniteBucketsItemNest.kt:177-182, events/item/JobsListeners.kt:28-45, events/item/JobsListeners.kt:60-62"
     }
    ],
    "quirks": [
@@ -5512,7 +5521,7 @@
    "config": [
     {
      "text": "The no-Jobs-reward rule only applies when the Jobs plugin is installed.",
-     "src": "events/item/JobsListeners.kt:20"
+     "src": "events/item/JobsListeners.kt:21"
     }
    ]
   },
@@ -6504,7 +6513,7 @@
    "use": [
     {
      "text": "Hold it in either hand or wear it on your head. Right-clicking with it in your main hand puts it on your head if your helmet slot is empty. You can also place it in the helmet slot from your inventory.",
-     "src": "items/misc/scale/BigDandelionItem.kt:53-57, events/GeneralListeners.kt:98-119, events/GeneralListeners.kt:150-162, model/item/AttributeContainer.java:90"
+     "src": "items/misc/scale/BigDandelionItem.kt:53-57, events/GeneralListeners.kt:108-129, events/GeneralListeners.kt:160-172, model/item/AttributeContainer.java:90"
     }
    ],
    "numbers": [
@@ -7742,7 +7751,7 @@
    "use": [
     {
      "text": "Hold it in either hand. You can also right-click to put it on your head, which only works if your helmet slot is empty. The stats work in any slot where it's equipped.",
-     "src": "items/misc/scale/MiniMushroomItem.kt:52-59, events/GeneralListeners.kt:97-119"
+     "src": "items/misc/scale/MiniMushroomItem.kt:52-59, events/GeneralListeners.kt:107-129"
     }
    ],
    "numbers": [
@@ -7779,7 +7788,7 @@
     },
     {
      "text": "In the event_new and piñata worlds, the plugin stops you moving it into your hotbar or armor slots, switching to it, or putting it on your head.",
-     "src": "items/misc/scale/MiniMushroomItem.kt:26, events/GeneralListeners.kt:104-108,events/item/Listeners.kt:473-487, events/item/Listeners.kt:564-576, enums/WorldKey.kt:21-23"
+     "src": "items/misc/scale/MiniMushroomItem.kt:26, events/GeneralListeners.kt:114-118,events/item/Listeners.kt:473-487, events/item/Listeners.kt:564-576, enums/WorldKey.kt:21-23"
     }
    ]
   },
@@ -8381,61 +8390,69 @@
    "items": [
     "paradox-spear"
    ],
-   "summary": "The spear starts at 6× damage against mobs. Each hit you take lowers the multiplier by 2 until it reaches 1×. While you hold it, all damage you take is also halved.",
+   "summary": "The spear starts at 6× damage against mobs. Each hit you take while it's anywhere in your inventory lowers the multiplier by 2 until it reaches 1×. While you hold it in either hand, all damage you take is also halved.",
    "use": [
     {
      "text": "Hit mobs with it in your main hand. Your remaining power shows as stars in your action bar when you get hurt.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:65-75, items/weapons/spear/ParadoxSpearItem.kt:89-91, items/weapons/spear/ParadoxSpearItem.kt:101-116"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:73-83, items/weapons/spear/ParadoxSpearItem.kt:102-104, items/weapons/spear/ParadoxSpearItem.kt:114-129"
     }
    ],
    "numbers": [
     {
      "label": "Starting multiplier",
      "value": "6× damage",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:28, items/weapons/spear/ParadoxSpearItem.kt:69-71"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:34, items/weapons/spear/ParadoxSpearItem.kt:77-79"
     },
     {
      "label": "Loss per hit taken",
      "value": "−2 (6 → 4 → 2 → 0, and 0 counts as 1×)",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:29, items/weapons/spear/ParadoxSpearItem.kt:82-87, items/weapons/spear/ParadoxSpearItem.kt:71"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:35, items/weapons/spear/ParadoxSpearItem.kt:95-100, items/weapons/spear/ParadoxSpearItem.kt:79"
     },
     {
-     "label": "Damage you take",
+     "label": "Damage you take while holding it",
      "value": "×0.5",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:30, items/weapons/spear/ParadoxSpearItem.kt:80"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:36, items/weapons/spear/ParadoxSpearItem.kt:91-93"
     },
     {
      "label": "Durability per hit while powered",
      "value": "30",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:72-74"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:80-82"
     }
    ],
    "details": [
     {
      "text": "Players never take extra damage from it. Only other living mobs do.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:67"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:75"
     },
     {
      "text": "Dying with the spear in either hand drops the multiplier straight to 1× (no bonus).",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:94-98, items/weapons/spear/ParadoxSpearItem.kt:71, events/item/Listeners.kt:159-163"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:107-111, items/weapons/spear/ParadoxSpearItem.kt:79, events/item/Listeners.kt:159-163"
     },
     {
      "text": "The star display updates at most every 0.5 s, but every hit still lowers the multiplier.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:85-91"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:98-104"
     }
    ],
    "quirks": [
     {
+     "text": "The spear doesn't have to be in your hand to lose power. A hit you take while it sits anywhere in your inventory (hotbar, backpack or off hand) lowers the multiplier, even if you're fighting with something else.",
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:29, items/weapons/spear/ParadoxSpearItem.kt:86-100, events/item/ItemListener.kt:154-161"
+    },
+    {
+     "text": "A spear inside a shulker box, a bundle or your ender chest doesn't count, because only the items directly in your inventory are checked.",
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:89"
+    },
+    {
      "text": "Any damage counts as a hit, not just attacks. Each separate bit of fall, fire or poison damage lowers the multiplier too.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:78-87, events/item/Listeners.kt:197-207"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:86-100, events/item/Listeners.kt:197-207"
     },
     {
      "text": "The multiplier never recovers. Once spent, it stays at 1× until the server restarts or staff clear your cooldowns. It's tracked per player, not per spear.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:82-87, util/extensions/QuickTasks.kt:14, commands/subcommands/ClearCooldownCommand.kt:38-42"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:95-100, util/extensions/QuickTasks.kt:14, commands/subcommands/ClearCooldownCommand.kt:38-42"
     },
     {
      "text": "The tooltip doesn't mention the damage halving. It works with the spear in either hand and keeps working after the multiplier is spent.",
-     "src": "items/weapons/spear/ParadoxSpearItem.kt:78-80, events/item/Listeners.kt:197-207, util/extensions/PlayerUtil.kt:171-185"
+     "src": "items/weapons/spear/ParadoxSpearItem.kt:91-93, events/item/Listeners.kt:197-207, util/extensions/PlayerUtil.kt:171-185"
     }
    ]
   },
@@ -8652,7 +8669,7 @@
    "use": [
     {
      "text": "Right-click with it in your main hand to put it on, as long as your helmet slot is empty.",
-     "src": "items/armor/helmet/PiglinMaskItem.kt:61, events/GeneralListeners.kt:98-118"
+     "src": "items/armor/helmet/PiglinMaskItem.kt:61, events/GeneralListeners.kt:108-128"
     }
    ],
    "numbers": [

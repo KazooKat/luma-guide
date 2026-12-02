@@ -1,5 +1,5 @@
 import { SuggestButton } from '../components/SuggestButton';
-import { Banners, META, SubNav } from './event/common';
+import { Banners, ENDED, META, SubNav } from './event/common';
 import { MinigameDetail, MinigameList } from './event/Minigames';
 import { Overview } from './event/Overview';
 import { Shop } from './event/Shop';
@@ -25,7 +25,7 @@ export function EventTab({ sub, extra }: { sub?: string; extra?: string }) {
         : page === 'minigames' ? (extra ? <MinigameDetail slug={extra} /> : <MinigameList />)
         : <Overview />}
       <section class="more-card">
-        <p>Spotted something different in game, or have shop prices to add?</p>
+        <p>{ENDED ? 'Spotted a mistake in this record of the event?' : 'Spotted something different in game, or have shop prices to add?'}</p>
         <SuggestButton label="Suggest a fix or addition" outline />
       </section>
     </>

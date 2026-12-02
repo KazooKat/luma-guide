@@ -541,6 +541,7 @@ code { font-family: var(--mono); color: var(--text); background: var(--surface-2
 .event-banner.preview { background: var(--warn-soft); }
 .event-banner.preview b { color: var(--warn); }
 .event-banner b { color: var(--text); }
+.event-banner.ended { border: 1px solid var(--input-border); }
 .title-badge { vertical-align: middle; margin-left: 12px; font-family: var(--sans); letter-spacing: 0; }
 .src-link { font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .kv.cmds dt { white-space: nowrap; }

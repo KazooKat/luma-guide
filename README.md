@@ -78,6 +78,9 @@ and effects, from `items/candy/`, when the event has it) straight from the sourc
 number. A game whose class never mentions a token formula (Mob Arena in the Lumares code) is listed as paying none. It fails if something it expects has moved, if a guide cites a line that doesn't exist, or if a guide uses
 an en or em dash. Games without a guide are listed but don't fail the build.
 
+When an event is over, set `ended: true` in `data/event/event.json` (and `dates.end` if the last day is known) and run
+`npm run event`. The tab leaves the nav, and the pages stay reachable by link with a notice that the event has ended.
+
 `data/event/event.json` holds what the code can't tell you:
 
 - `listed`: `true` puts the tab in the nav, labelled with `name`. Leave `live` at `false` until the event opens: the

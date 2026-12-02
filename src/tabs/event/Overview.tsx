@@ -3,7 +3,7 @@ import { AtlasIcon } from '../../components/AtlasIcon';
 import { BY_ID } from '../items/common';
 import { plain } from '../../lib/minimessage';
 import { CandyTable } from './Candy';
-import { EVENT, GAME_COUNT, META, possessive, Src, VISIBLE_GAMES } from './common';
+import { ENDED, EVENT, fmtDate, GAME_COUNT, META, possessive, Src, VISIBLE_GAMES, whenKind } from './common';
 
 const COMMAND_TEXT: Record<string, string> = {
   join: 'Join the minigame that is starting (or click the announcement in chat).',
@@ -13,14 +13,6 @@ const COMMAND_TEXT: Record<string, string> = {
   formula: 'Listed as a player command, but it does nothing yet: the command is empty in the code.',
 };
 
-/** Whether a YYYY-MM-DD date has come, in UTC like fmtDate. */
-const started = (d: string) => new Date(`${d}T00:00:00Z`).getTime() <= Date.now();
-
-function fmtDate(d: string | null) {
-  if (!d) return null;
-  return new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-}
-
 export function Overview() {
   const s = EVENT.schedule;
   const charmId = META.charmItemId ?? EVENT.charm.itemId;
@@ -28,13 +20,19 @@ export function Overview() {
   const start = fmtDate(META.dates.start);
   const end = fmtDate(META.dates.end);
   const tot = META.trickOrTreat;
+  const when = whenKind(META.dates, ENDED);
   return (
     <>
       <section class="card" aria-label="When">
         <div class="card-title"><h3>When</h3></div>
         <p class="explain-line">
-          {start && end ? <>From <b>{start}</b> to <b>{end}</b>.</>
-            : start ? <>{started(META.dates.start!) ? 'Started' : 'Starts'} <b>{start}</b>.</> : <>Dates haven't been announced yet.</>}
+          {when === 'ran' ? <>Ran from <b>{start}</b> to <b>{end}</b>.</>
+            : when === 'started-ended' ? <>Started <b>{start}</b>, and has now ended.</>
+            : when === 'ended-on' ? <>Ended <b>{end}</b>.</>
+            : when === 'ended' ? <>The event has ended.</>
+            : when === 'range' ? <>From <b>{start}</b> to <b>{end}</b>.</>
+            : when === 'unknown' ? <>Dates haven't been announced yet.</>
+            : <>{when === 'started' ? 'Started' : 'Starts'} <b>{start}</b>.</>}
           {META.dates.note && <> {META.dates.note}</>}
         </p>
       </section>

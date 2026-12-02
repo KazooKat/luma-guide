@@ -15,7 +15,7 @@ const STEPS: WriteupLine[] = [
 
 const WARNINGS: WriteupLine[] = [
   { text: 'Take the upgraded piece out of the right slot before upgrading another one. The next upgrade replaces whatever is there.', src: 'guis/AstralUpgradeGui.kt:44' },
-  { text: 'Once both slots are filled, any click while the menu is open does the upgrade, even in your own inventory, not only Confirm.', src: 'events/GeneralListeners.kt:143-146, guis/AstralUpgradeGui.kt:27-45' },
+  { text: 'Once both slots are filled, any click while the menu is open does the upgrade, even in your own inventory, not only Confirm.', src: 'events/GeneralListeners.kt:153-156, guis/AstralUpgradeGui.kt:27-45' },
   { text: 'Anything left in the three slots is given back when you close the menu.', src: 'guis/AstralUpgradeGui.kt:53-56' },
   { text: 'A tier only adds enchantments the piece could normally carry, or ones it names for that piece type, and its level replaces the old one. So some listed enchants never land (elytra can\'t take Protection, for example).', src: 'items/astral/upgrades/AstralSetUpgradeFactory.kt:85-91' },
   { text: 'Only armor, swords and tools change material. Elytra, shields, crossbows, fishing rods and blaze rods keep theirs and only gain enchants.', src: 'items/astral/upgrades/AstralSetUpgradeFactory.kt:67-81' },

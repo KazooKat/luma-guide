@@ -1,4 +1,4 @@
-// Astral set upgrades, following LumaItems @ 19587d5:
+// Astral set upgrades, following LumaItems @ e965243:
 //   configuration/files/AstralYml.kt   astral-upgrades defaults (tier -> material + enchants, optional ToolType list)
 //   items/astral/upgrades/AstralSetUpgradeFactory.kt   what an upgrade does to one piece
 // Each /upgrade use costs one Astral Upgrade Core (guis/AstralUpgradeGui.kt).

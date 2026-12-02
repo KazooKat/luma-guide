@@ -227,7 +227,7 @@
     "items": ["mini-mushroom"],
     "summary": "While you hold or wear it, you shrink to about 30% size, fall more slowly, jump a bit higher and take less fall damage. It costs 2 hearts of max health.",
     "use": [
-      { "text": "Hold it in either hand. You can also right-click to put it on your head, which only works if your helmet slot is empty. The stats work in any slot where it's equipped.", "src": "items/misc/scale/MiniMushroomItem.kt:52-59, events/GeneralListeners.kt:97-119" }
+      { "text": "Hold it in either hand. You can also right-click to put it on your head, which only works if your helmet slot is empty. The stats work in any slot where it's equipped.", "src": "items/misc/scale/MiniMushroomItem.kt:52-59, events/GeneralListeners.kt:107-129" }
     ],
     "numbers": [
       { "label": "Size", "value": "−0.7 scale (normal 1.0, so about 0.3)", "src": "items/misc/scale/MiniMushroomItem.kt:31, items/misc/scale/MiniMushroomItem.kt:53" },
@@ -238,7 +238,7 @@
     ],
     "details": [
       { "text": "It can't be placed as a mushroom or put in a composter.", "src": "items/misc/scale/MiniMushroomItem.kt:64-74" },
-      { "text": "In the event_new and piñata worlds, the plugin stops you moving it into your hotbar or armor slots, switching to it, or putting it on your head.", "src": "items/misc/scale/MiniMushroomItem.kt:26, events/GeneralListeners.kt:104-108,events/item/Listeners.kt:473-487, events/item/Listeners.kt:564-576, enums/WorldKey.kt:21-23" }
+      { "text": "In the event_new and piñata worlds, the plugin stops you moving it into your hotbar or armor slots, switching to it, or putting it on your head.", "src": "items/misc/scale/MiniMushroomItem.kt:26, events/GeneralListeners.kt:114-118,events/item/Listeners.kt:473-487, events/item/Listeners.kt:564-576, enums/WorldKey.kt:21-23" }
     ]
   },
   {
@@ -494,25 +494,27 @@
   {
     "key": "paradox-spear",
     "items": ["paradox-spear"],
-    "summary": "The spear starts at 6× damage against mobs. Each hit you take lowers the multiplier by 2 until it reaches 1×. While you hold it, all damage you take is also halved.",
+    "summary": "The spear starts at 6× damage against mobs. Each hit you take while it's anywhere in your inventory lowers the multiplier by 2 until it reaches 1×. While you hold it in either hand, all damage you take is also halved.",
     "use": [
-      { "text": "Hit mobs with it in your main hand. Your remaining power shows as stars in your action bar when you get hurt.", "src": "items/weapons/spear/ParadoxSpearItem.kt:65-75, items/weapons/spear/ParadoxSpearItem.kt:89-91, items/weapons/spear/ParadoxSpearItem.kt:101-116" }
+      { "text": "Hit mobs with it in your main hand. Your remaining power shows as stars in your action bar when you get hurt.", "src": "items/weapons/spear/ParadoxSpearItem.kt:73-83, items/weapons/spear/ParadoxSpearItem.kt:102-104, items/weapons/spear/ParadoxSpearItem.kt:114-129" }
     ],
     "numbers": [
-      { "label": "Starting multiplier", "value": "6× damage", "src": "items/weapons/spear/ParadoxSpearItem.kt:28, items/weapons/spear/ParadoxSpearItem.kt:69-71" },
-      { "label": "Loss per hit taken", "value": "−2 (6 → 4 → 2 → 0, and 0 counts as 1×)", "src": "items/weapons/spear/ParadoxSpearItem.kt:29, items/weapons/spear/ParadoxSpearItem.kt:82-87, items/weapons/spear/ParadoxSpearItem.kt:71" },
-      { "label": "Damage you take", "value": "×0.5", "src": "items/weapons/spear/ParadoxSpearItem.kt:30, items/weapons/spear/ParadoxSpearItem.kt:80" },
-      { "label": "Durability per hit while powered", "value": "30", "src": "items/weapons/spear/ParadoxSpearItem.kt:72-74" }
+      { "label": "Starting multiplier", "value": "6× damage", "src": "items/weapons/spear/ParadoxSpearItem.kt:34, items/weapons/spear/ParadoxSpearItem.kt:77-79" },
+      { "label": "Loss per hit taken", "value": "−2 (6 → 4 → 2 → 0, and 0 counts as 1×)", "src": "items/weapons/spear/ParadoxSpearItem.kt:35, items/weapons/spear/ParadoxSpearItem.kt:95-100, items/weapons/spear/ParadoxSpearItem.kt:79" },
+      { "label": "Damage you take while holding it", "value": "×0.5", "src": "items/weapons/spear/ParadoxSpearItem.kt:36, items/weapons/spear/ParadoxSpearItem.kt:91-93" },
+      { "label": "Durability per hit while powered", "value": "30", "src": "items/weapons/spear/ParadoxSpearItem.kt:80-82" }
     ],
     "details": [
-      { "text": "Players never take extra damage from it. Only other living mobs do.", "src": "items/weapons/spear/ParadoxSpearItem.kt:67" },
-      { "text": "Dying with the spear in either hand drops the multiplier straight to 1× (no bonus).", "src": "items/weapons/spear/ParadoxSpearItem.kt:94-98, items/weapons/spear/ParadoxSpearItem.kt:71, events/item/Listeners.kt:159-163" },
-      { "text": "The star display updates at most every 0.5 s, but every hit still lowers the multiplier.", "src": "items/weapons/spear/ParadoxSpearItem.kt:85-91" }
+      { "text": "Players never take extra damage from it. Only other living mobs do.", "src": "items/weapons/spear/ParadoxSpearItem.kt:75" },
+      { "text": "Dying with the spear in either hand drops the multiplier straight to 1× (no bonus).", "src": "items/weapons/spear/ParadoxSpearItem.kt:107-111, items/weapons/spear/ParadoxSpearItem.kt:79, events/item/Listeners.kt:159-163" },
+      { "text": "The star display updates at most every 0.5 s, but every hit still lowers the multiplier.", "src": "items/weapons/spear/ParadoxSpearItem.kt:98-104" }
     ],
     "quirks": [
-      { "text": "Any damage counts as a hit, not just attacks. Each separate bit of fall, fire or poison damage lowers the multiplier too.", "src": "items/weapons/spear/ParadoxSpearItem.kt:78-87, events/item/Listeners.kt:197-207" },
-      { "text": "The multiplier never recovers. Once spent, it stays at 1× until the server restarts or staff clear your cooldowns. It's tracked per player, not per spear.", "src": "items/weapons/spear/ParadoxSpearItem.kt:82-87, util/extensions/QuickTasks.kt:14, commands/subcommands/ClearCooldownCommand.kt:38-42" },
-      { "text": "The tooltip doesn't mention the damage halving. It works with the spear in either hand and keeps working after the multiplier is spent.", "src": "items/weapons/spear/ParadoxSpearItem.kt:78-80, events/item/Listeners.kt:197-207, util/extensions/PlayerUtil.kt:171-185" }
+      { "text": "The spear doesn't have to be in your hand to lose power. A hit you take while it sits anywhere in your inventory (hotbar, backpack or off hand) lowers the multiplier, even if you're fighting with something else.", "src": "items/weapons/spear/ParadoxSpearItem.kt:29, items/weapons/spear/ParadoxSpearItem.kt:86-100, events/item/ItemListener.kt:154-161" },
+      { "text": "A spear inside a shulker box, a bundle or your ender chest doesn't count, because only the items directly in your inventory are checked.", "src": "items/weapons/spear/ParadoxSpearItem.kt:89" },
+      { "text": "Any damage counts as a hit, not just attacks. Each separate bit of fall, fire or poison damage lowers the multiplier too.", "src": "items/weapons/spear/ParadoxSpearItem.kt:86-100, events/item/Listeners.kt:197-207" },
+      { "text": "The multiplier never recovers. Once spent, it stays at 1× until the server restarts or staff clear your cooldowns. It's tracked per player, not per spear.", "src": "items/weapons/spear/ParadoxSpearItem.kt:95-100, util/extensions/QuickTasks.kt:14, commands/subcommands/ClearCooldownCommand.kt:38-42" },
+      { "text": "The tooltip doesn't mention the damage halving. It works with the spear in either hand and keeps working after the multiplier is spent.", "src": "items/weapons/spear/ParadoxSpearItem.kt:91-93, events/item/Listeners.kt:197-207, util/extensions/PlayerUtil.kt:171-185" }
     ]
   },
   {

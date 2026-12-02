@@ -99,3 +99,13 @@ describe('drop sources', () => {
     expect(Math.round(1 / mobRelicPerKill(3))).toBe(98);
   });
 });
+
+describe('source pin', () => {
+  it('LUMAITEMS_REF is the commit in data/LumaItems.commit, so the source links follow a pin bump', async () => {
+    const { readFileSync } = await import('node:fs');
+    const { LUMAITEMS_REF } = await import('./relics');
+    const pin = readFileSync(new URL('../../data/LumaItems.commit', import.meta.url), 'utf8').trim();
+    expect(pin.startsWith(LUMAITEMS_REF)).toBe(true);
+    expect(LUMAITEMS_REF.length).toBeGreaterThanOrEqual(7);
+  });
+});

@@ -1,5 +1,5 @@
 // Rebuild an item's in-game tooltip from its builder values, following LumaItems ItemFactory.createItem()
-// (@ 19587d5, ItemFactory.kt:161-190) and vanilla 26.2 enchantment display. Output is MiniMessage only:
+// (@ e965243, ItemFactory.kt:161-190) and vanilla 26.2 enchantment display. Output is MiniMessage only:
 // legacy-mode items (buildNoMiniMessage / the old Astral factory) are converted from `&` codes first.
 import { ENCHANTS, CURSES, LEVELS } from './enchants.mjs';
 import { legacyToMini } from './legacy.mjs';

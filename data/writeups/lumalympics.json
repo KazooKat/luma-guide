@@ -62,7 +62,7 @@
     "items": ["neptunes-crown"],
     "summary": "A wearable crown (an amethyst cluster) that gives Water Breathing while you're in water and keeps clearing Mining Fatigue off you the whole time you wear it.",
     "use": [
-      { "text": "Right-click it in your main hand to put it on, if your helmet slot is empty. You can also click it into the helmet slot in your inventory. Right-clicking with it never places the cluster as a block.", "src": "items/armor/helmet/NeptunesCrownItem.kt:27, events/GeneralListeners.kt:101-119, events/GeneralListeners.kt:152-162" }
+      { "text": "Right-click it in your main hand to put it on, if your helmet slot is empty. You can also click it into the helmet slot in your inventory. Right-clicking with it never places the cluster as a block.", "src": "items/armor/helmet/NeptunesCrownItem.kt:27, events/GeneralListeners.kt:111-129, events/GeneralListeners.kt:162-172" }
     ],
     "numbers": [
       { "label": "Water Breathing", "value": "15 s (300 ticks), re-applied every 3.5 s while you're in water", "src": "items/armor/helmet/NeptunesCrownItem.kt:19, items/armor/helmet/NeptunesCrownItem.kt:41-43, LumaItems.java:87, events/item/PassiveListeners.kt:19" },

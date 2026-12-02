@@ -359,7 +359,7 @@
   "use": [
    {
     "text": "Hold it in either hand or wear it on your head. Right-clicking with it in your main hand puts it on your head if your helmet slot is empty. You can also place it in the helmet slot from your inventory.",
-    "src": "items/misc/scale/BigDandelionItem.kt:53-57, events/GeneralListeners.kt:98-119, events/GeneralListeners.kt:150-162, model/item/AttributeContainer.java:90"
+    "src": "items/misc/scale/BigDandelionItem.kt:53-57, events/GeneralListeners.kt:108-129, events/GeneralListeners.kt:160-172, model/item/AttributeContainer.java:90"
    }
   ],
   "numbers": [

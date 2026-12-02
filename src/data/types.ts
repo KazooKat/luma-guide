@@ -23,8 +23,12 @@ export interface Job {
   xpOffset: number;
   /** Levels this job's /jobs browse was read at (more than one = scaling checked). */
   readLevels: number[];
-  /** A pay change staff announced that hasn't been read in game yet. Remove it once the new pay is read. */
-  payChange?: { announced: string; due: string; lines: string[] };
+  /**
+   * A pay change staff announced that hasn't been read in game yet. Remove it once the new pay is read.
+   * due is how the announcement words the date; dueBy is the last day of that window (YYYY-MM-DD), so the note can
+   * say the change was due once that day has passed.
+   */
+  payChange?: { announced: string; due: string; dueBy?: string; lines: string[] };
   level: number | null;
   source: string | null;
   items: JobItem[];
@@ -177,6 +181,8 @@ export interface EventData {
   commit: string;
   meta: {
     live: boolean;
+    /** The event is over. The tab is out of the nav and the pages, still reachable by link, are kept as a record. */
+    ended: boolean;
     /** In the nav. With live false, the section is a public preview (scaffolding) that lists every minigame. */
     listed: boolean;
     name: string;

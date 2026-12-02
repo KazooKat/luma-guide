@@ -23,7 +23,7 @@ function LazyItems(props: Parameters<ItemsTabType>[0]) {
   return Tab ? <Tab {...props} /> : <p class="note" aria-live="polite">Loading items…</p>;
 }
 
-/** The event section loads only when opened. While data/event/event.json has live: false it is reachable by link only. */
+/** The event section loads only when opened. While it isn't listed (not started yet, or ended) it is reachable by link only. */
 function LazyEvent(props: Parameters<EventTabType>[0]) {
   const [Tab, setTab] = useState<EventTabType | null>(null);
   const [failed, setFailed] = useState(false);

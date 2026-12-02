@@ -77,7 +77,7 @@
   "items": ["piglin-mask"],
   "summary": "A wearable piglin head. Piglins and piglin brutes won't target you while you wear it, and when something hurts you they all turn on your attacker.",
   "use": [
-   { "text": "Right-click with it in your main hand to put it on, as long as your helmet slot is empty.", "src": "items/armor/helmet/PiglinMaskItem.kt:61, events/GeneralListeners.kt:98-118" }
+   { "text": "Right-click with it in your main hand to put it on, as long as your helmet slot is empty.", "src": "items/armor/helmet/PiglinMaskItem.kt:61, events/GeneralListeners.kt:108-128" }
   ],
   "numbers": [
    { "label": "Rally range", "value": "24 blocks", "src": "items/armor/helmet/PiglinMaskItem.kt:34, items/armor/helmet/PiglinMaskItem.kt:96-97" },

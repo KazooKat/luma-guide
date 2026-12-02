@@ -99,10 +99,22 @@ export function RelicsTab() {
           <div class="source">
             <div class="source-head"><Icon id="zombie_head" size={32} /><h4>Hostile mobs</h4></div>
             <p class="big-odds">{pct(MOB_RELIC_SPAWN)}</p>
-            <p>of hostile mobs spawn wearing or holding a relic (9 in 101). Look for armor or an off-hand item with a coloured name.</p>
+            <p>
+              of hostile mobs spawn wearing or holding a relic (9 in 101), as long as they spawned on their own, from a spawner or trial
+              spawner, or from a spawn egg. Look for armor or an off-hand item with a coloured name.
+            </p>
             <ul class="facts compact">
               <li>Normal mobs: <RarityName id="pulsar" />, <RarityName id="solar" /> or <RarityName id="delta" />, a third each.</li>
-              <li>Ender Dragon, Wither, Elder Guardian and Warden: same chance, but the relic is always <RarityName id="nova" />.</li>
+              <li>
+                Mobs that come from anything else never get one: raids and patrols, zombie reinforcements, slimes and magma cubes from a
+                split, silverfish from infested blocks, and mobs that turned into another mob (a drowned that was a zombie, for example).
+                {' '}<a href={`${SRC}/events/GeneralListeners.kt#L59-L74`} target="_blank" rel="noopener noreferrer">The list in the code</a>.
+              </li>
+              <li>
+                The Warden has the same chance, and its relic is always <RarityName id="nova" />. The code still counts the Ender Dragon,
+                Wither and Elder Guardian as bosses, but the Ender Dragon and a Wither you build don't spawn in one of those ways, so they
+                no longer get a relic. Elder Guardians most likely don't either.
+              </li>
               <li>Never in the Pale worlds.</li>
             </ul>
             <p class="note estimate">

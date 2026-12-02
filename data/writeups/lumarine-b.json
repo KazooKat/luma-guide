@@ -317,7 +317,7 @@
       },
       {
         "text": "Released fish are marked as coming from a bucket. Fish from this bucket give no Jobs experience or pay.",
-        "src": "items/misc/nests/InfiniteBucketsItemNest.kt:177-182, events/item/JobsListeners.kt:27-44, events/item/JobsListeners.kt:57-59"
+        "src": "items/misc/nests/InfiniteBucketsItemNest.kt:177-182, events/item/JobsListeners.kt:28-45, events/item/JobsListeners.kt:60-62"
       }
     ],
     "quirks": [
@@ -329,7 +329,7 @@
     "config": [
       {
         "text": "The no-Jobs-reward rule only applies when the Jobs plugin is installed.",
-        "src": "events/item/JobsListeners.kt:20"
+        "src": "events/item/JobsListeners.kt:21"
       }
     ]
   },

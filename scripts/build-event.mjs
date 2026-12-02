@@ -341,6 +341,9 @@ const meta = JSON.parse(readFileSync(root('data/event/event.json'), 'utf8'));
 delete meta._readme;
 const itemIds = new Set(JSON.parse(readFileSync(root('src/data/items.json'), 'utf8')).items.map((i) => i.id));
 for (const k of meta.activeGames ?? []) if (!guides.has(k)) errors.push(`event.json activeGames: no minigame guide with key "${k}"`);
+meta.ended = Boolean(meta.ended);
+for (const k of ['start', 'end']) if (meta.dates?.[k] != null && !/^\d{4}-\d{2}-\d{2}$/.test(meta.dates[k])) errors.push(`event.json dates.${k}: must be YYYY-MM-DD or null`);
+if (meta.dates?.start && meta.dates?.end && meta.dates.end < meta.dates.start) errors.push('event.json dates: end is before start');
 meta.trickOrTreat ??= null;
 if (meta.trickOrTreat) {
   const t = meta.trickOrTreat;
@@ -408,9 +411,8 @@ const out = {
 
 if (!CHECK) {
   writeFileSync(root('src/data/event.json'), JSON.stringify(out, null, 1) + '\n');
-  // The nav only needs the switch; importing event.json in App would pull all of it into the main bundle.
-  // The nav only needs these, so it doesn't pull the whole event data into the main bundle.
-writeFileSync(root('src/data/event-live.json'), JSON.stringify({ live: meta.live, listed: Boolean(meta.listed || meta.live), name: meta.name }) + '\n');
+  // The nav only needs these, so it doesn't pull the whole event data into the main bundle. An ended event is never listed.
+  writeFileSync(root('src/data/event-live.json'), JSON.stringify({ live: meta.live, listed: !meta.ended && Boolean(meta.listed || meta.live), name: meta.name }) + '\n');
   console.log('wrote src/data/event.json, src/data/event-live.json');
 }
 console.log(`ok: luma-events @ ${commit.slice(0, 7)}, ${jobList.length} jobs, ${constants.length} minigames, ${guides.size} guide(s)${missing.length ? `, no guide yet: ${missing.join(', ')}` : ''}`);

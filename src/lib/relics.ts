@@ -1,8 +1,8 @@
-// Relic odds, derived from LumaLibre/LumaItems @ 19587d5 (RelicCreator, RelicDisassembler, GeneralListeners,
+// Relic odds, derived from LumaLibre/LumaItems @ LUMAITEMS_REF (RelicCreator, RelicDisassembler, GeneralListeners,
 // GrubbyRelicItem, JobsListeners, AstralOrbItem, RelicsYml/AstralYml defaults). Config values are the plugin's
 // defaults; the live server's relics.yml / astral.yml may differ.
 
-export const LUMAITEMS_REF = '19587d5';
+export const LUMAITEMS_REF = 'e965243';
 
 export type RarityId = 'astral' | 'lunar' | 'nova' | 'pulsar' | 'solar' | 'delta';
 
@@ -143,7 +143,14 @@ export const GRUBBY_TOTAL = GRUBBY_WEIGHTS.reduce((a, g) => a + g.weight, 0);
 /** JobsListeners: nextInt(20_000) > 2 returns early, so 3 in 20,000 paid job actions (not Hunter). */
 export const GRUBBY_PER_ACTION = 3 / 20_000;
 
-/** GeneralListeners.onEntitySpawn: nextInt(101) > 8 returns early, so 9 in 101 hostile mobs spawn with a relic. */
+/**
+ * GeneralListeners.onEntitySpawn: nextInt(101) > 8 returns early, so 9 in 101 hostile mobs spawn with a relic.
+ * Since LumaItems 03aedcf the roll only happens for spawn reasons NATURAL, SPAWNER, TRIAL_SPAWNER, SPAWNER_EGG,
+ * LIGHTNING, JOCKEY, MOUNT and TRAP (VALID_SPAWN_REASONS). Of the 4 BOSSES only the Warden qualifies: Paper summons
+ * it as NATURAL (SculkShriekerBlockEntity), a built Wither is BUILD_WITHER (WitherSkullBlock), and the Ender Dragon
+ * is added with no reason given, which is DEFAULT (EnderDragonFight). Monument Elder Guardians are added the same
+ * way during world generation, with no patch naming a reason, so they are taken to be DEFAULT too (not tested).
+ */
 export const MOB_RELIC_SPAWN = 9 / 101;
 
 /**

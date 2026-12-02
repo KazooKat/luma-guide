@@ -50,7 +50,7 @@ describe('legacyToMini', () => {
 });
 
 describe('buildTooltip', () => {
-  // Kamori's Glasses @ 19587d5 (items/armor/helmet/KamorisGlasses.kt)
+  // Kamori's Glasses @ e965243 (items/armor/helmet/KamorisGlasses.kt)
   const kamori = {
     name: "<b><gradient:#D8F3DC:#B7E4C7:#95D5B2:#A9DEF9:#CDB4DB>Kamori's Glasses</gradient></b>",
     customEnchants: ['<#CDB4DB>Blessing'],

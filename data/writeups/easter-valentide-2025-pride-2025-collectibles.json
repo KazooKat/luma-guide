@@ -25,7 +25,7 @@
       { "text": "Sneak and right-click with a shulker box in either hand. The box's contents open in a window titled with the box's name (or \"Shulker Box\" if it has none), and the box is not placed.", "src": "items/armor/helmet/HareweaverGlassesItem.kt:49-58, guis/SnapshotShulkerBoxInventory.kt:18-23" }
     ],
     "details": [
-      { "text": "The window is view-only. Every click inside it is cancelled, so you can't take items out or put items in.", "src": "guis/SnapshotShulkerBoxInventory.kt:25-27, events/GeneralListeners.kt:142-147" }
+      { "text": "The window is view-only. Every click inside it is cancelled, so you can't take items out or put items in.", "src": "guis/SnapshotShulkerBoxInventory.kt:25-27, events/GeneralListeners.kt:152-157" }
     ],
     "quirks": [
       { "text": "The glasses don't have to be on your head. The right-click check also runs for items in your hands, so holding the glasses in your off-hand and the box in your main hand works too.", "src": "events/item/Listeners.kt:125-137, util/extensions/PlayerUtil.kt:171-186, items/armor/helmet/HareweaverGlassesItem.kt:49-58" }
@@ -36,7 +36,7 @@
     "items": ["pridecrown"],
     "summary": "A crown you wear on your head. It gives 3 extra hearts and shows rainbow sparkles above you.",
     "use": [
-      { "text": "Right-click while holding it in your main hand to put it on. This only works if your helmet slot is empty. You can also click it into the helmet slot in your inventory.", "src": "items/armor/PrideCrownItem.kt:48, events/GeneralListeners.kt:101-118, events/GeneralListeners.kt:150-162" }
+      { "text": "Right-click while holding it in your main hand to put it on. This only works if your helmet slot is empty. You can also click it into the helmet slot in your inventory.", "src": "items/armor/PrideCrownItem.kt:48, events/GeneralListeners.kt:111-128, events/GeneralListeners.kt:160-172" }
     ],
     "numbers": [
       { "label": "Max health", "value": "+6 (3 hearts) while on your head", "src": "items/armor/PrideCrownItem.kt:50-54" },
@@ -124,7 +124,7 @@
     "items": ["mini-poppy"],
     "summary": "Holding this poppy in either hand, or wearing it on your head, shrinks you to half size. It can't be placed or composted.",
     "use": [
-      { "text": "Right-click while holding it in your main hand to wear it on your head. This only works if your helmet slot is empty.", "src": "items/misc/scale/MiniPoppyItem.kt:50, events/GeneralListeners.kt:101-118" }
+      { "text": "Right-click while holding it in your main hand to wear it on your head. This only works if your helmet slot is empty.", "src": "items/misc/scale/MiniPoppyItem.kt:50, events/GeneralListeners.kt:111-128" }
     ],
     "numbers": [
       { "label": "Size", "value": "−0.5 scale (normal is 1.0, so half size) in your main hand, off-hand or head slot", "src": "items/misc/scale/MiniPoppyItem.kt:28, items/misc/scale/MiniPoppyItem.kt:47-49, util/SharedContainers.java:9, model/item/AttributeContainer.java:28-32, model/item/AttributeContainer.java:90" }

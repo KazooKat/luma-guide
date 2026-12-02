@@ -165,15 +165,15 @@
     "items": ["undertow-spade"],
     "summary": "A shovel that puts the drops of every block you break straight into your inventory.",
     "use": [
-      { "text": "Break blocks with it in your main hand.", "src": "items/tools/spade/UndertowSpadeItem.kt:35-50, events/item/Listeners.kt:217-224" }
+      { "text": "Break blocks with it in your main hand.", "src": "items/tools/spade/UndertowSpadeItem.kt:34-52, events/item/Listeners.kt:237-243" }
     ],
     "details": [
-      { "text": "You get the block's normal drops for this spade. Anything that doesn't fit in your inventory falls at the block.", "src": "items/tools/spade/UndertowSpadeItem.kt:37-48" },
-      { "text": "Experience orbs aren't touched and still drop on the ground.", "src": "items/tools/spade/UndertowSpadeItem.kt:35-50" },
-      { "text": "It only acts on breaks that were allowed. If a claim or another plugin cancels the break, nothing happens.", "src": "events/item/Listeners.kt:217-224" }
+      { "text": "You get the items the block actually drops when it breaks. Anything that doesn't fit in your inventory falls at the block.", "src": "items/tools/spade/UndertowSpadeItem.kt:35-51" },
+      { "text": "Experience orbs aren't touched and still drop on the ground.", "src": "items/tools/spade/UndertowSpadeItem.kt:34-52" },
+      { "text": "It only acts when a block really broke and dropped something. If a claim or another plugin cancels the break, nothing happens.", "src": "items/tools/spade/UndertowSpadeItem.kt:35-36, events/item/Listeners.kt:237-243" }
     ],
     "config": [
-      { "text": "The spade switches off the block's own drops and gives you the standard drops directly. Whether extra drops from other plugins (for example mcMMO bonus drops) still appear depends on how those plugins work. Not tested here.", "src": "items/tools/spade/UndertowSpadeItem.kt:37-40" }
+      { "text": "The spade takes the items from the block's own drop list and gives them to you. Whether extra drops that other plugins add (for example mcMMO bonus drops) end up in your inventory or on the ground depends on how those plugins work. Not tested here.", "src": "items/tools/spade/UndertowSpadeItem.kt:35-40" }
     ]
   },
   {
@@ -283,28 +283,30 @@
     "items": ["stormveil-reaper"],
     "summary": "Right-click to hang storm clouds over mobs near where you're looking. For 45 seconds, those mobs take extra damage from players' hits and don't get knocked back. When one dies, its loot rains down from the cloud, sometimes with extra and sometimes swallowed completely.",
     "use": [
-      { "text": "Right-click with it in your main hand. It aims at the mob you're looking at (up to 50 blocks), otherwise the block you're looking at (up to 15 blocks), otherwise a point 10 blocks ahead. Every eligible mob within 6 blocks of that spot gets a cloud.", "src": "items/weapons/scythe/StormveilReaperItem.kt:179-196" }
+      { "text": "Right-click with it in your main hand. It aims at the mob you're looking at (up to 50 blocks), otherwise the block you're looking at (up to 15 blocks), otherwise a point 10 blocks ahead. Eligible mobs within 6 blocks of that spot get a cloud, up to the 90 nearest to it.", "src": "items/weapons/scythe/StormveilReaperItem.kt:179-199" }
     ],
     "numbers": [
-      { "label": "Cooldown", "value": "23 s; only used if at least one mob got a cloud", "src": "items/weapons/scythe/StormveilReaperItem.kt:71, items/weapons/scythe/StormveilReaperItem.kt:190-192" },
+      { "label": "Cooldown", "value": "23 s; only used if at least one mob got a cloud", "src": "items/weapons/scythe/StormveilReaperItem.kt:72, items/weapons/scythe/StormveilReaperItem.kt:193-195" },
       { "label": "Cloud radius", "value": "6 blocks around the aimed spot", "src": "items/weapons/scythe/StormveilReaperItem.kt:68, items/weapons/scythe/StormveilReaperItem.kt:186" },
-      { "label": "Cloud duration", "value": "45 s (900 ticks)", "src": "items/weapons/scythe/StormveilReaperItem.kt:69, items/weapons/scythe/StormveilReaperItem.kt:426-443" },
-      { "label": "Damage bonus", "value": "Each hit is multiplied by a random amount between 1x and 2x", "src": "items/weapons/scythe/StormveilReaperItem.kt:70, items/weapons/scythe/StormveilReaperItem.kt:296" },
-      { "label": "Bounty chance", "value": "12%: drops rain down, with the mob's normal loot increased by a random 1.5x-2x", "src": "items/weapons/scythe/StormveilReaperItem.kt:75-77, items/weapons/scythe/StormveilReaperItem.kt:319-324, items/weapons/scythe/StormveilReaperItem.kt:379-396" },
-      { "label": "Void chance", "value": "10%: all drops are destroyed", "src": "items/weapons/scythe/StormveilReaperItem.kt:78, items/weapons/scythe/StormveilReaperItem.kt:325" },
-      { "label": "Otherwise", "value": "78%: the normal drops rain down from the cloud unchanged", "src": "items/weapons/scythe/StormveilReaperItem.kt:326" },
-      { "label": "Rained drops won't stack for", "value": "30 s (600 ticks)", "src": "items/weapons/scythe/StormveilReaperItem.kt:81, items/weapons/scythe/StormveilReaperItem.kt:420-421, items/weapons/scythe/StormveilReaperItem.kt:353-359" }
+      { "label": "Most mobs per cast", "value": "90, the nearest to the aimed spot first", "src": "items/weapons/scythe/StormveilReaperItem.kt:69, items/weapons/scythe/StormveilReaperItem.kt:191-192" },
+      { "label": "Cloud duration", "value": "45 s (900 ticks)", "src": "items/weapons/scythe/StormveilReaperItem.kt:70, items/weapons/scythe/StormveilReaperItem.kt:435-452" },
+      { "label": "Damage bonus", "value": "Each hit is multiplied by a random amount between 1x and 2x", "src": "items/weapons/scythe/StormveilReaperItem.kt:71, items/weapons/scythe/StormveilReaperItem.kt:305" },
+      { "label": "Bounty chance", "value": "12%: drops rain down, with the mob's normal loot increased by a random 1.5x-2x", "src": "items/weapons/scythe/StormveilReaperItem.kt:76-78, items/weapons/scythe/StormveilReaperItem.kt:328-333, items/weapons/scythe/StormveilReaperItem.kt:388-405" },
+      { "label": "Void chance", "value": "10%: all drops are destroyed", "src": "items/weapons/scythe/StormveilReaperItem.kt:79, items/weapons/scythe/StormveilReaperItem.kt:334" },
+      { "label": "Otherwise", "value": "78%: the normal drops rain down from the cloud unchanged", "src": "items/weapons/scythe/StormveilReaperItem.kt:335" },
+      { "label": "Rained drops won't stack for", "value": "30 s (600 ticks)", "src": "items/weapons/scythe/StormveilReaperItem.kt:82, items/weapons/scythe/StormveilReaperItem.kt:429-430, items/weapons/scythe/StormveilReaperItem.kt:362-368" }
     ],
     "details": [
-      { "text": "The damage bonus applies to direct hits from any player, with any weapon, not only the Reaper. Arrows and other projectiles don't get it.", "src": "items/weapons/scythe/StormveilReaperItem.kt:287-298, events/item/Listeners.kt:182-195" },
-      { "text": "Clouded mobs take no knockback from players' hits.", "src": "items/weapons/scythe/StormveilReaperItem.kt:300-304, events/item/Listeners.kt:588-597" },
-      { "text": "The loot effect happens no matter who or what kills a clouded mob.", "src": "items/weapons/scythe/StormveilReaperItem.kt:62, items/weapons/scythe/StormveilReaperItem.kt:307-328, events/item/Listeners.kt:146-157" },
-      { "text": "Rained drops fall one at a time from the cloud, over a small area around where the mob died. XP isn't affected.", "src": "items/weapons/scythe/StormveilReaperItem.kt:398-423" },
-      { "text": "Only mobs get clouds. Players, armour stands, mobs you can't hurt (for example in a claim), and mobs that already have a cloud are skipped.", "src": "items/weapons/scythe/StormveilReaperItem.kt:186-189" },
+      { "text": "The damage bonus applies to direct hits from any player, with any weapon, not only the Reaper. Arrows and other projectiles don't get it.", "src": "items/weapons/scythe/StormveilReaperItem.kt:296-307, events/item/Listeners.kt:182-195" },
+      { "text": "Clouded mobs take no knockback from players' hits.", "src": "items/weapons/scythe/StormveilReaperItem.kt:309-313, events/item/Listeners.kt:588-597" },
+      { "text": "The loot effect happens no matter who or what kills a clouded mob.", "src": "items/weapons/scythe/StormveilReaperItem.kt:62, items/weapons/scythe/StormveilReaperItem.kt:316-337, events/item/Listeners.kt:146-157" },
+      { "text": "Rained drops fall one at a time from the cloud, over a small area around where the mob died. XP isn't affected.", "src": "items/weapons/scythe/StormveilReaperItem.kt:407-432" },
+      { "text": "Only mobs get clouds. Players, armour stands, mobs you can't hurt (for example in a claim), and mobs that already have a cloud are skipped.", "src": "items/weapons/scythe/StormveilReaperItem.kt:186-190" },
+      { "text": "Only 12 of the mobs get a visible wisp flying from your hand. The rest get their cloud after the same short delay, without one.", "src": "items/weapons/scythe/StormveilReaperItem.kt:110, items/weapons/scythe/StormveilReaperItem.kt:214-230" },
       { "text": "In the Pinata world (incu:pinata), right-clicking, the damage bonus and the no-knockback effect are switched off for players standing there, but the loot effect still happens.", "src": "items/weapons/scythe/StormveilReaperItem.kt:61-62, events/item/ItemListener.kt:121-126, events/item/ItemListener.kt:182-193" }
     ],
     "quirks": [
-      { "text": "The tooltip says a cloud may rain double the loot, but the bonus is a random 1.5x to 2x, and it only multiplies items from the mob's normal loot table (not, for example, gear it picked up).", "src": "items/weapons/scythe/StormveilReaperItem.kt:76-77, items/weapons/scythe/StormveilReaperItem.kt:361-396" }
+      { "text": "The tooltip says a cloud may rain double the loot, but the bonus is a random 1.5x to 2x, and it only multiplies items from the mob's normal loot table (not, for example, gear it picked up).", "src": "items/weapons/scythe/StormveilReaperItem.kt:77-78, items/weapons/scythe/StormveilReaperItem.kt:370-405" }
     ]
   },
   {

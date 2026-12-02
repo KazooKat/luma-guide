@@ -1,7 +1,7 @@
 {
  "source": {
   "repo": "LumaLibre/LumaItems",
-  "commit": "19587d58e7b5849a3ceb4ccf0ef6051336308599"
+  "commit": "e965243d05f2f4acedadaf186e6fb29e6e441125"
  },
  "sections": [
   {
@@ -261,7 +261,7 @@
     "Aqua Affinity II"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/ClownMaskItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/ClownMaskItem.kt",
    "cls": "ClownMaskItem",
    "note": "Head texture varies: one of the clownMasks base64 textures from HeadsYml is picked at random when the item is made; all other fields are fixed."
   },
@@ -291,7 +291,7 @@
     "Protection VIII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/PrideCrownItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/PrideCrownItem.kt",
    "cls": "PrideCrownItem"
   },
   {
@@ -334,7 +334,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/AestivaBarillasItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/AestivaBarillasItem.kt",
    "cls": "AestivaBarillasItem"
   },
   {
@@ -382,7 +382,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/BubbleBoardBootsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/BubbleBoardBootsItem.kt",
    "cls": "BubbleBoardBootsItem"
   },
   {
@@ -419,7 +419,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/BunnyBarillasItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/BunnyBarillasItem.kt",
    "cls": "BunnyBarillasItem"
   },
   {
@@ -457,7 +457,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/HellStridersItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/HellStridersItem.kt",
    "cls": "HellStridersItem"
   },
   {
@@ -482,7 +482,7 @@
    ],
    "enchantList": [],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/PalomasStridesItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/PalomasStridesItem.kt",
    "cls": "PalomasStridesItem"
   },
   {
@@ -525,7 +525,7 @@
     "Unbreaking IV"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/RibbonSocksItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/RibbonSocksItem.kt",
    "cls": "RibbonSocksItem"
   },
   {
@@ -570,7 +570,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/WanderersDecanterBootsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/WanderersDecanterBootsItem.kt",
    "cls": "WanderersDecanterBootsItem"
   },
   {
@@ -618,7 +618,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/WitchingBootsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/WitchingBootsItem.kt",
    "cls": "WitchingBootsItem"
   },
   {
@@ -667,7 +667,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/boots/ZephyrSkatesItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/boots/ZephyrSkatesItem.kt",
    "cls": "ZephyrSkatesItem"
   },
   {
@@ -705,7 +705,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/chestplate/LiquoriceLoricaItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/chestplate/LiquoriceLoricaItem.kt",
    "cls": "LiquoriceLoricaItem"
   },
   {
@@ -757,7 +757,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/chestplate/ParadoxCuirassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/chestplate/ParadoxCuirassItem.kt",
    "cls": "ParadoxCuirassItem"
   },
   {
@@ -798,7 +798,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/AmorCeralytrasItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/AmorCeralytrasItem.kt",
    "cls": "AmorCeralytrasItem"
   },
   {
@@ -839,7 +839,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/DeepRoseVeilItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/DeepRoseVeilItem.kt",
    "cls": "DeepRoseVeilItem"
   },
   {
@@ -882,7 +882,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/DevourersApronItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/DevourersApronItem.kt",
    "cls": "DevourersApronItem"
   },
   {
@@ -916,7 +916,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/FoliageWingsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/FoliageWingsItem.kt",
    "cls": "FoliageWingsItem"
   },
   {
@@ -956,7 +956,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/MagiciansCloakItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/MagiciansCloakItem.kt",
    "cls": "MagiciansCloakItem"
   },
   {
@@ -1000,7 +1000,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/PeachPlumApronItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/PeachPlumApronItem.kt",
    "cls": "PeachPlumApronItem"
   },
   {
@@ -1041,7 +1041,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/SnowySunsetWingsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/SnowySunsetWingsItem.kt",
    "cls": "SnowySunsetWingsItem"
   },
   {
@@ -1079,7 +1079,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/elytra/TropicleafGlidersItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/elytra/TropicleafGlidersItem.kt",
    "cls": "TropicleafGlidersItem"
   },
   {
@@ -1114,7 +1114,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/FlourishingFedoraItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/FlourishingFedoraItem.kt",
    "cls": "FlourishingFedoraItem"
   },
   {
@@ -1155,7 +1155,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/HareweaverGlassesItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/HareweaverGlassesItem.kt",
    "cls": "HareweaverGlassesItem"
   },
   {
@@ -1195,7 +1195,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/KamorisGlasses.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/KamorisGlasses.kt",
    "cls": "KamorisGlasses"
   },
   {
@@ -1239,7 +1239,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/MarigoldSunHatItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/MarigoldSunHatItem.kt",
    "cls": "MarigoldSunHatItem"
   },
   {
@@ -1267,7 +1267,7 @@
     "Protection VIII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/NeptunesCrownItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/NeptunesCrownItem.kt",
    "cls": "NeptunesCrownItem"
   },
   {
@@ -1313,7 +1313,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PalomasVeilItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PalomasVeilItemNest.kt",
    "cls": "PalomasCoreItem"
   },
   {
@@ -1357,7 +1357,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PalomasVeilItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PalomasVeilItemNest.kt",
    "cls": "PalomasVeilItem",
    "note": "Colour varies: one of 4 variants (Red, Lime, Light Blue, Yellow) is picked at random when the item is made, changing the name gradient, the accent colour used in the enchant and lore (#DD9FC7 / #CF9CFA / #F3C7F6 / #F6C7EB) and the Dune armour trim material (redstone / emerald / diamond / gold); Red is shown."
   },
@@ -1394,7 +1394,7 @@
     "Loyalty VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PiglinMaskItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/PiglinMaskItem.kt",
    "cls": "PiglinMaskItem"
   },
   {
@@ -1444,7 +1444,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/StrawberryChapeauItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/StrawberryChapeauItem.kt",
    "cls": "StrawberryChapeauItem"
   },
   {
@@ -1492,7 +1492,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/SunbrellaHatItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/SunbrellaHatItem.kt",
    "cls": "SunbrellaHatItem"
   },
   {
@@ -1547,7 +1547,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/SunbrellaHatNouveauItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/SunbrellaHatNouveauItem.kt",
    "cls": "SunbrellaHatNouveauItem"
   },
   {
@@ -1578,7 +1578,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/WizardsHatItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/WizardsHatItem.kt",
    "cls": "WizardsHatItem"
   },
   {
@@ -1619,7 +1619,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/helmet/WonderBeanieItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/helmet/WonderBeanieItem.kt",
    "cls": "WonderBeanieItem"
   },
   {
@@ -1655,7 +1655,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/trousers/BouquetTrousersItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/trousers/BouquetTrousersItem.kt",
    "cls": "BouquetTrousersItem"
   },
   {
@@ -1696,7 +1696,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/armor/trousers/WitchingStocksItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/armor/trousers/WitchingStocksItem.kt",
    "cls": "WitchingStocksItem"
   },
   {
@@ -1729,7 +1729,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/CarnivalLollipopItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/CarnivalLollipopItem.kt",
    "cls": "CarnivalLollipopItem"
   },
   {
@@ -1762,7 +1762,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/ChargedBreezeRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/ChargedBreezeRodItem.kt",
    "cls": "ChargedBreezeRodItem"
   },
   {
@@ -1803,7 +1803,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/ChikosCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/ChikosCharmItem.kt",
    "cls": "ChikosCharmOrbItem"
   },
   {
@@ -1842,7 +1842,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/ChikosCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/ChikosCharmItem.kt",
    "cls": "ChikosCharmItem",
    "note": "Material varies: a random dye from the minecraft:dyes item tag (any of the 16 dye colours) is picked when the item is made; White Dye is shown."
   },
@@ -1873,7 +1873,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/CrimsonRuneItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/CrimsonRuneItem.kt",
    "cls": "CrimsonRuneItem"
   },
   {
@@ -1909,7 +1909,7 @@
     "Loyalty V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/CrownJewelOfElsewhereItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/CrownJewelOfElsewhereItem.kt",
    "cls": "CrownJewelOfElsewhereItem"
   },
   {
@@ -1941,7 +1941,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/HearthglowLanternItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/HearthglowLanternItem.kt",
    "cls": "HearthglowLanternItem"
   },
   {
@@ -1968,7 +1968,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/HeartyShroomItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/HeartyShroomItem.kt",
    "cls": "HeartyShroomItem"
   },
   {
@@ -2003,7 +2003,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/LodestarCompassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/LodestarCompassItem.kt",
    "cls": "LodestarCompassItem",
    "note": "Fresh (unscanned) state shown; after scanning, the last line is replaced by \"Watching <biome>\", an optional \"Charted by <origin>\" line and \"N of M scanned\". SCAN_RADIUS = 1000 formatted with \"%,d\" (assumes an English-style default locale)."
   },
@@ -2041,7 +2041,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/PrismPearlItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/PrismPearlItem.kt",
    "cls": "PrismPearlItem"
   },
   {
@@ -2073,7 +2073,7 @@
     "Loyalty X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/RecallCompassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/RecallCompassItem.kt",
    "cls": "RecallCompassItem"
   },
   {
@@ -2103,7 +2103,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/SeagullFeatherItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/SeagullFeatherItem.kt",
    "cls": "SeagullFeatherItem"
   },
   {
@@ -2138,7 +2138,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/SmugglersCaskItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/SmugglersCaskItem.kt",
    "cls": "SmugglersCaskItem"
   },
   {
@@ -2172,7 +2172,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/SowingBundleItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/SowingBundleItem.kt",
    "cls": "SowingBundleItem"
   },
   {
@@ -2205,7 +2205,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/StickyTaffyItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/StickyTaffyItem.kt",
    "cls": "StickyTaffyItem"
   },
   {
@@ -2237,7 +2237,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/SweetLollipopItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/SweetLollipopItem.kt",
    "cls": "SweetLollipopItem"
   },
   {
@@ -2271,7 +2271,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/SweetSummerHoneyItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/SweetSummerHoneyItem.kt",
    "cls": "SweetSummerHoneyItem"
   },
   {
@@ -2305,7 +2305,7 @@
     "Aqua Affinity X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/TidewardenBardingItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/TidewardenBardingItem.kt",
    "cls": "TidewardenBardingItem"
   },
   {
@@ -2341,7 +2341,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/VerdigrisIdolItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/VerdigrisIdolItem.kt",
    "cls": "VerdigrisIdolItem",
    "note": "Changes with use: the item is created at the Unoxidized stage (shown) and oxidises through Exposed (25%, EXPOSED_COPPER_GOLEM_STATUE), Weathered (10%, WEATHERED_COPPER_GOLEM_STATUE) and Fully Oxidized (0%, OXIDIZED_COPPER_GOLEM_STATUE), which swaps the material and the last lore line."
   },
@@ -2375,7 +2375,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/WindforgedRocketItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/WindforgedRocketItem.kt",
    "cls": "WindforgedRocketItem"
   },
   {
@@ -2409,7 +2409,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/WinterVaultItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/WinterVaultItem.kt",
    "cls": "WinterVaultItem"
   },
   {
@@ -2444,7 +2444,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/WonderAppleItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/WonderAppleItem.kt",
    "cls": "WonderAppleItem"
   },
   {
@@ -2489,7 +2489,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/builderswand/ArchitectsCompassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/builderswand/ArchitectsCompassItem.kt",
    "cls": "ArchitectsCompassItem"
   },
   {
@@ -2532,7 +2532,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/builderswand/BuildersWandItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/builderswand/BuildersWandItem.kt",
    "cls": "BuildersWandItem"
   },
   {
@@ -2557,7 +2557,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "EchoPearlItem"
   },
   {
@@ -2582,7 +2582,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "LeviathanScaleItem"
   },
   {
@@ -2607,7 +2607,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "WhisperingConchItem"
   },
   {
@@ -2632,7 +2632,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "FishersBootsItem"
   },
   {
@@ -2656,7 +2656,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "FrostweaveFurItem"
   },
   {
@@ -2681,7 +2681,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "GuardianGlaiveItem"
   },
   {
@@ -2705,7 +2705,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "PiratesBuriedMapItem"
   },
   {
@@ -2729,7 +2729,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "LostLanternItem"
   },
   {
@@ -2753,7 +2753,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "CoralQuillItem"
   },
   {
@@ -2778,7 +2778,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "GhostfishEssenceItem"
   },
   {
@@ -2802,7 +2802,7 @@
     "Luck of the Sea I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/FishingCollectibleItemNest.kt",
    "cls": "AquaLotusItem"
   },
   {
@@ -2828,7 +2828,7 @@
     "Unbreaking I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
    "cls": "PrideMazeTokenItem"
   },
   {
@@ -2853,7 +2853,7 @@
     "Unbreaking I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
    "cls": "PrideTokenItem"
   },
   {
@@ -2879,7 +2879,7 @@
     "Unbreaking I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
    "cls": "RadiantCharmItem"
   },
   {
@@ -2906,7 +2906,7 @@
     "Unbreaking I"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/Pride2025ItemNest.kt",
    "cls": "PrideShardLanternItem"
   },
   {
@@ -2929,7 +2929,7 @@
    "abilities": [],
    "enchantList": [],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/StPatricksItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/StPatricksItemNest.kt",
    "cls": "StPatricksHelmetItem"
   },
   {
@@ -2974,7 +2974,7 @@
     "Fire Aspect IV"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/magical/BookOfKnowledgeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/magical/BookOfKnowledgeItem.kt",
    "cls": "BookOfKnowledgeItem"
   },
   {
@@ -3019,7 +3019,7 @@
     "Fire Aspect IV"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/magical/MagicWandItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/magical/MagicWandItem.kt",
    "cls": "MagicWandItem"
   },
   {
@@ -3053,7 +3053,7 @@
     "Knockback II"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/magical/MagnitudeWandItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/magical/MagnitudeWandItem.kt",
    "cls": "MagnitudeWandItem"
   },
   {
@@ -3084,7 +3084,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
    "cls": "InfiniteWaterBucketItem"
   },
   {
@@ -3115,7 +3115,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
    "cls": "InfiniteLavaBucketItem"
   },
   {
@@ -3149,7 +3149,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
    "cls": "InfiniteMilkBucketItem"
   },
   {
@@ -3180,7 +3180,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
    "cls": "InfiniteTropicalFishBucketItem"
   },
   {
@@ -3214,7 +3214,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/InfiniteBucketsItemNest.kt",
    "cls": "InfiniteAirBucketItem"
   },
   {
@@ -3245,7 +3245,7 @@
    "abilities": [],
    "enchantList": [],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "ReformationPouchBundleItem"
   },
   {
@@ -3280,7 +3280,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/scale/BigDandelionItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/scale/BigDandelionItem.kt",
    "cls": "BigDandelionItem"
   },
   {
@@ -3317,7 +3317,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/scale/GrowBerriesItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/scale/GrowBerriesItem.kt",
    "cls": "GrowBerriesItem"
   },
   {
@@ -3352,7 +3352,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/scale/MiniMushroomItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/scale/MiniMushroomItem.kt",
    "cls": "MiniMushroomItem"
   },
   {
@@ -3385,7 +3385,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/scale/MiniPoppyItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/scale/MiniPoppyItem.kt",
    "cls": "MiniPoppyItem"
   },
   {
@@ -3412,7 +3412,7 @@
     "Lure III"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalFishingRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalFishingRodItem.kt",
    "cls": "CarnivalFishingRodItem"
   },
   {
@@ -3439,7 +3439,7 @@
     "Efficiency II"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalMiningPickaxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalMiningPickaxeItem.kt",
    "cls": "CarnivalMiningPickaxeItem"
   },
   {
@@ -3468,7 +3468,7 @@
     "Infinity"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalTargetPracticeBowItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/CarnivalTargetPracticeBowItem.kt",
    "cls": "CarnivalTargetPracticeBowItem"
   },
   {
@@ -3503,7 +3503,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/ChristmasCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/ChristmasCharmItem.kt",
    "cls": "ChristmasCharmItem"
   },
   {
@@ -3540,7 +3540,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/EasterCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/EasterCharmItem.kt",
    "cls": "EasterCharmItem"
   },
   {
@@ -3575,7 +3575,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/LumalympicsCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/LumalympicsCharmItem.kt",
    "cls": "LumalympicsCharmItem"
   },
   {
@@ -3610,7 +3610,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/LumarineCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/LumarineCharmItem.kt",
    "cls": "LumarineCharmItem"
   },
   {
@@ -3645,7 +3645,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/LumaweenCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/LumaweenCharmItem.kt",
    "cls": "LumaweenCharmItem"
   },
   {
@@ -3668,7 +3668,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/PaleSideTokenItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/PaleSideTokenItem.kt",
    "cls": "PaleSideTokenItem"
   },
   {
@@ -3694,7 +3694,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/PrideMazeTokenItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/PrideMazeTokenItem.kt",
    "cls": "PrideMazeTokenItem"
   },
   {
@@ -3721,7 +3721,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/PrideTokenItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/PrideTokenItem.kt",
    "cls": "PrideTokenItem"
   },
   {
@@ -3756,7 +3756,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/Valentide2026CharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/Valentide2026CharmItem.kt",
    "cls": "Valentide2026CharmItem"
   },
   {
@@ -3793,7 +3793,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
    "cls": "HeartBreakersValentideCharmItem"
   },
   {
@@ -3830,7 +3830,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
    "cls": "RosethornValentideCharmItem"
   },
   {
@@ -3867,7 +3867,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/ValentideCharmItemNest.kt",
    "cls": "SweetHeartsValentideCharmItem"
   },
   {
@@ -3902,7 +3902,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/playground/event/WonderlandCharmItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/playground/event/WonderlandCharmItem.kt",
    "cls": "WonderlandCharmItem"
   },
   {
@@ -3949,7 +3949,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/HorizonsToolkitItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/HorizonsToolkitItem.kt",
    "cls": "HorizonsToolkitItem"
   },
   {
@@ -3983,7 +3983,7 @@
     "Piercing X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/ProspectorsSpyglassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/ProspectorsSpyglassItem.kt",
    "cls": "ProspectorsSpyglassItem"
   },
   {
@@ -4022,7 +4022,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BelovedFallowItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BelovedFallowItem.kt",
    "cls": "BelovedFallowItem"
   },
   {
@@ -4061,7 +4061,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BloomingBunnyRakeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BloomingBunnyRakeItem.kt",
    "cls": "BloomingBunnyRakeItem"
   },
   {
@@ -4106,7 +4106,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BobbleBlowerHoeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/BobbleBlowerHoeItem.kt",
    "cls": "BobbleBlowerHoeItem"
   },
   {
@@ -4146,7 +4146,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/CircusHarrowerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/CircusHarrowerItem.kt",
    "cls": "CircusHarrowerItem"
   },
   {
@@ -4188,7 +4188,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/KamorisRake.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/KamorisRake.kt",
    "cls": "KamorisRake"
   },
   {
@@ -4226,7 +4226,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/ParfaitFallowItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/ParfaitFallowItem.kt",
    "cls": "ParfaitFallowItem"
   },
   {
@@ -4264,7 +4264,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/SnowflakeHarrowerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/SnowflakeHarrowerItem.kt",
    "cls": "SnowflakeHarrowerItem"
   },
   {
@@ -4310,7 +4310,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/TahluraHoeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/TahluraHoeItem.kt",
    "cls": "TahluraHoeItem"
   },
   {
@@ -4347,7 +4347,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/harrow/UmbralHoeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/harrow/UmbralHoeItem.kt",
    "cls": "UmbralHoeItem"
   },
   {
@@ -4389,7 +4389,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/AuraiGaleHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/AuraiGaleHatchetItem.kt",
    "cls": "AuraiGaleHatchetItem"
   },
   {
@@ -4434,7 +4434,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/BigSwingAxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/BigSwingAxeItem.kt",
    "cls": "BigSwingAxeItem"
   },
   {
@@ -4476,7 +4476,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/BorealHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/BorealHatchetItem.kt",
    "cls": "BorealHatchetItem"
   },
   {
@@ -4516,7 +4516,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/FrostbarkChiselItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/FrostbarkChiselItem.kt",
    "cls": "FrostbarkChiselItem"
   },
   {
@@ -4557,7 +4557,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/GalaHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/GalaHatchetItem.kt",
    "cls": "GalaHatchetItem"
   },
   {
@@ -4606,7 +4606,7 @@
     "Mending"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/HeartstringHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/HeartstringHatchetItem.kt",
    "cls": "HeartstringHatchetItem"
   },
   {
@@ -4646,7 +4646,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/HyacinthCleaverItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/HyacinthCleaverItem.kt",
    "cls": "HyacinthCleaverItem"
   },
   {
@@ -4682,7 +4682,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/SpringHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/hatchet/SpringHatchetItem.kt",
    "cls": "SpringHatchetItem"
   },
   {
@@ -4721,7 +4721,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/AuraiGaleMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/AuraiGaleMattockItem.kt",
    "cls": "AuraiGaleMattockItem"
   },
   {
@@ -4759,7 +4759,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/AutumnsMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/AutumnsMattockItem.kt",
    "cls": "AutumnsMattockItem"
   },
   {
@@ -4802,7 +4802,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BallisticBunnyNouveauItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BallisticBunnyNouveauItem.kt",
    "cls": "BallisticBunnyNouveauItem"
   },
   {
@@ -4847,7 +4847,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BigSwingPickaxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BigSwingPickaxeItem.kt",
    "cls": "BigSwingPickaxeItem"
   },
   {
@@ -4890,7 +4890,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BlobbleHammerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/BlobbleHammerItem.kt",
    "cls": "BlobbleHammerItem"
   },
   {
@@ -4939,7 +4939,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/CinnamonOxidizerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/CinnamonOxidizerItem.kt",
    "cls": "CinnamonOxidizerItem"
   },
   {
@@ -4975,7 +4975,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/HauynesPickaxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/HauynesPickaxeItem.kt",
    "cls": "HauynesPickaxeItem"
   },
   {
@@ -5016,7 +5016,7 @@
     "Mending"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/HolidayHamItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/HolidayHamItem.kt",
    "cls": "HolidayHamItem"
   },
   {
@@ -5055,7 +5055,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/KindlingBatonItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/KindlingBatonItem.kt",
    "cls": "KindlingBatonItem"
   },
   {
@@ -5099,7 +5099,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/NeoBallisticBunnyMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/NeoBallisticBunnyMattockItem.kt",
    "cls": "NeoBallisticBunnyMattockItem"
   },
   {
@@ -5139,7 +5139,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/PeepPlushyMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/PeepPlushyMattockItem.kt",
    "cls": "PeepPlushyMattockItem"
   },
   {
@@ -5182,7 +5182,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/RainierCherryMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/RainierCherryMattockItem.kt",
    "cls": "RainierCherryMattockItem"
   },
   {
@@ -5219,7 +5219,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/SiroccoClayPickaxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/SiroccoClayPickaxeItem.kt",
    "cls": "SiroccoClayPickaxeItem"
   },
   {
@@ -5260,7 +5260,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/TwinFlamePickaxeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/TwinFlamePickaxeItem.kt",
    "cls": "TwinFlamePickaxeItem"
   },
   {
@@ -5296,7 +5296,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VentanasMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VentanasMattockItem.kt",
    "cls": "VentanasMattockItem"
   },
   {
@@ -5337,7 +5337,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VigilanceMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VigilanceMattockItem.kt",
    "cls": "VigilanceMattockItem"
   },
   {
@@ -5381,7 +5381,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VioletGarnetMattockItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/mattock/VioletGarnetMattockItem.kt",
    "cls": "VioletGarnetMattockItem"
   },
   {
@@ -5414,7 +5414,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
    "cls": "AxiomMattockVoucherItem"
   },
   {
@@ -5458,7 +5458,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
    "cls": "EquinoxHatchetItem"
   },
   {
@@ -5503,7 +5503,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
    "cls": "EquinoxSpadeItem"
   },
   {
@@ -5547,7 +5547,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/EquinoxItemNest.kt",
    "cls": "EquinoxMattockItem"
   },
   {
@@ -5589,7 +5589,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/PinkAyuneItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/PinkAyuneItemNest.kt",
    "cls": "PinkAyuneMattockItem"
   },
   {
@@ -5631,7 +5631,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/PinkAyuneItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/PinkAyuneItemNest.kt",
    "cls": "PinkAyuneHatchetItem"
   },
   {
@@ -5677,7 +5677,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/SoulBoundSeekerItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/SoulBoundSeekerItemNest.kt",
    "cls": "SoulboundSeeker"
   },
   {
@@ -5721,7 +5721,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/SoulBoundSeekerItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/SoulBoundSeekerItemNest.kt",
    "cls": "SoulboundSeekerItem",
    "note": "Style varies: one of 2 styles (Style 1, pink #B54476; Style 2, purple #5951E2) sets the name gradient and accent colour; the capsule gives one of each as a linked pair, and Style 1 is shown."
   },
@@ -5763,7 +5763,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/SplitSoulMultiToolItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/SplitSoulMultiToolItemNest.kt",
    "cls": "SplitSoulMultiToolBagItem"
   },
   {
@@ -5811,7 +5811,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/SplitSoulMultiToolItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/SplitSoulMultiToolItemNest.kt",
    "cls": "SplitSoulMultiToolItem",
    "note": "Personality varies: one of 4 personalities (Pleasant #BB91F5, Lazy #EEF581, Sad #1194FE, Upset #FB0843) is picked at random when the item is made and sets the accent colour of the enchant, tagline and lore; Pleasant is shown."
   },
@@ -5853,7 +5853,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/AquamaxAngler.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/AquamaxAngler.kt",
    "cls": "AquamaxAngler"
   },
   {
@@ -5894,7 +5894,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/FiberglassRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/FiberglassRodItem.kt",
    "cls": "FiberglassRodItem"
   },
   {
@@ -5936,7 +5936,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/FluxRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/FluxRodItem.kt",
    "cls": "FluxRodItem"
   },
   {
@@ -5972,7 +5972,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/FrostedAlluringItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/FrostedAlluringItem.kt",
    "cls": "FrostedAlluringItem"
   },
   {
@@ -6012,7 +6012,7 @@
     "Lure VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/HeartHookLureItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/HeartHookLureItem.kt",
    "cls": "HeartHookLureItem"
   },
   {
@@ -6053,7 +6053,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/MistriumRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/MistriumRodItem.kt",
    "cls": "MistriumRodItem"
   },
   {
@@ -6097,7 +6097,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/RimelureRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/RimelureRodItem.kt",
    "cls": "RimelureRodItem"
   },
   {
@@ -6138,7 +6138,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/rod/SeasideSurfRodItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/rod/SeasideSurfRodItem.kt",
    "cls": "SeasideSurfRodItem"
   },
   {
@@ -6173,7 +6173,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/shears/IllumeShearsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/shears/IllumeShearsItem.kt",
    "cls": "IllumeShearsItem"
   },
   {
@@ -6209,7 +6209,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/shears/PathweaverItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/shears/PathweaverItem.kt",
    "cls": "PathweaverItem"
   },
   {
@@ -6243,7 +6243,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/shears/PrismaticPrunerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/shears/PrismaticPrunerItem.kt",
    "cls": "PrismaticPrunerItem"
   },
   {
@@ -6276,7 +6276,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/shears/RainbowShearsItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/shears/RainbowShearsItem.kt",
    "cls": "RainbowShearsItem"
   },
   {
@@ -6313,7 +6313,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/shears/WinterPrunersItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/shears/WinterPrunersItem.kt",
    "cls": "WinterPrunersItem"
   },
   {
@@ -6352,7 +6352,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/BigSwingSpadeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/BigSwingSpadeItem.kt",
    "cls": "BigSwingSpadeItem"
   },
   {
@@ -6391,7 +6391,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/CrystallineSpadeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/CrystallineSpadeItem.kt",
    "cls": "CrystallineSpadeItem"
   },
   {
@@ -6435,7 +6435,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/HailstormShovelItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/HailstormShovelItem.kt",
    "cls": "HailstormShovelItem"
   },
   {
@@ -6471,7 +6471,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/MagmaticShovelItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/MagmaticShovelItem.kt",
    "cls": "MagmaticShovelItem"
   },
   {
@@ -6518,7 +6518,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontairisSpadeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontairisSpadeItem.kt",
    "cls": "MontairisSpadeItem"
   },
   {
@@ -6558,7 +6558,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontanaireSpadeItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontanaireSpadeItemNest.kt",
    "cls": "MontanaireSpadeBundleItem"
   },
   {
@@ -6599,7 +6599,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontanaireSpadeItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/MontanaireSpadeItemNest.kt",
    "cls": "MontanaireSpadeItem",
    "note": "Colour varies: one of 16 concrete-powder colours (White, Light Gray, Gray, Black, Brown, Red, Orange, Yellow, Lime, Green, Cyan, Light Blue, Blue, Purple, Magenta, Pink) is picked at random when the item is made; it tints the enchant and lore and sets which powder sand turns into. White is shown."
   },
@@ -6635,7 +6635,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/UndertowSpadeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/UndertowSpadeItem.kt",
    "cls": "UndertowSpadeItem"
   },
   {
@@ -6671,7 +6671,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/spade/VentanasSpadeItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/spade/VentanasSpadeItem.kt",
    "cls": "VentanasSpadeItem"
   },
   {
@@ -6703,7 +6703,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/AbominableHowitzerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/AbominableHowitzerItem.kt",
    "cls": "AbominableHowitzerItem"
   },
   {
@@ -6736,7 +6736,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/AurorasReachItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/AurorasReachItem.kt",
    "cls": "AurorasReachItem"
   },
   {
@@ -6761,7 +6761,7 @@
    ],
    "enchantList": [],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/CandyCannonItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/CandyCannonItem.kt",
    "cls": "CandyCannonItem"
   },
   {
@@ -6798,7 +6798,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/CupidsLongbowItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/CupidsLongbowItem.kt",
    "cls": "CupidsLongbowItem"
   },
   {
@@ -6835,7 +6835,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/HareHowitzerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/HareHowitzerItem.kt",
    "cls": "HareHowitzerItem"
   },
   {
@@ -6878,7 +6878,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/StraszBowItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/StraszBowItemNest.kt",
    "cls": "StraszLongBow"
   },
   {
@@ -6923,7 +6923,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/StraszBowItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/StraszBowItemNest.kt",
    "cls": "StraszArcBowItem"
   },
   {
@@ -6969,7 +6969,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/TrishearRiggerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/TrishearRiggerItem.kt",
    "cls": "TrishearRiggerItem"
   },
   {
@@ -7014,7 +7014,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/bow/VigilanceDriverItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/bow/VigilanceDriverItem.kt",
    "cls": "VigilanceDriverItem"
   },
   {
@@ -7056,7 +7056,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/CrimsonEdictItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/CrimsonEdictItem.kt",
    "cls": "CrimsonEdictItem"
   },
   {
@@ -7101,7 +7101,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/DarkMoonClaymoreItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/DarkMoonClaymoreItem.kt",
    "cls": "DarkMoonClaymoreItem"
   },
   {
@@ -7146,7 +7146,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/DeoriumCutlassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/DeoriumCutlassItem.kt",
    "cls": "DeoriumCutlassItem"
   },
   {
@@ -7195,7 +7195,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/HeavyBlobWandItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/HeavyBlobWandItem.kt",
    "cls": "HeavyBlobWandItem"
   },
   {
@@ -7240,7 +7240,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/IgnitionCutlassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/IgnitionCutlassItem.kt",
    "cls": "IgnitionCutlassItem"
   },
   {
@@ -7285,7 +7285,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/MidnightClaymoreItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/MidnightClaymoreItem.kt",
    "cls": "MidnightClaymoreItem"
   },
   {
@@ -7330,7 +7330,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/RosethornRapierItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/RosethornRapierItem.kt",
    "cls": "RosethornRapierItem"
   },
   {
@@ -7353,7 +7353,7 @@
    ],
    "enchantList": [],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/TrainingKatanaItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/TrainingKatanaItem.kt",
    "cls": "TrainingKatanaItem"
   },
   {
@@ -7399,7 +7399,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/UmbraScimitarItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/UmbraScimitarItem.kt",
    "cls": "UmbraScimitarItem"
   },
   {
@@ -7443,7 +7443,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/YolkPlaidYataghanItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/YolkPlaidYataghanItem.kt",
    "cls": "YolkPlaidYataghanItem"
   },
   {
@@ -7485,7 +7485,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/YukonCutlassItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/cutlass/YukonCutlassItem.kt",
    "cls": "YukonCutlassItem"
   },
   {
@@ -7530,7 +7530,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/hatchet/HoneyWickHatchetItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/hatchet/HoneyWickHatchetItem.kt",
    "cls": "HoneyWickHatchetItem"
   },
   {
@@ -7566,7 +7566,7 @@
     "Multishot X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/BlunderhornItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/BlunderhornItem.kt",
    "cls": "BlunderhornItem"
   },
   {
@@ -7602,7 +7602,7 @@
     "Piercing X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/OverwatchItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/OverwatchItem.kt",
    "cls": "OverwatchItem"
   },
   {
@@ -7635,7 +7635,7 @@
     "Aqua Affinity X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/SpitterItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/SpitterItem.kt",
    "cls": "SpitterItem"
   },
   {
@@ -7682,7 +7682,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/mace/AuraiGaleMaceItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/mace/AuraiGaleMaceItem.kt",
    "cls": "AuraiGaleMaceItem"
   },
   {
@@ -7725,7 +7725,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/mace/GiantInflatableHammerItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/mace/GiantInflatableHammerItem.kt",
    "cls": "GiantInflatableHammerItem"
   },
   {
@@ -7770,7 +7770,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/DarksunScytheItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/DarksunScytheItem.kt",
    "cls": "DarksunScytheItem"
   },
   {
@@ -7810,7 +7810,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/DazzlingHeartsScytheItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/DazzlingHeartsScytheItem.kt",
    "cls": "DazzlingHeartsScytheItem"
   },
   {
@@ -7860,7 +7860,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyBloblobScytheItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyBloblobScytheItem.kt",
    "cls": "HeavyBloblobScytheItem"
   },
   {
@@ -7899,7 +7899,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyPrismSickleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyPrismSickleItemNest.kt",
    "cls": "HeavyPrismCoreItem"
   },
   {
@@ -7947,7 +7947,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyPrismSickleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/HeavyPrismSickleItemNest.kt",
    "cls": "HeavyPrismSickleItem",
    "note": "Colour varies: one of 7 colour kits (Red #ff6666, Orange #ffbd54, Yellow #ffff67, Green #9de24f, Blue #87cefa, Purple #EA87FA, Prismatic #FAEDCB) is picked at random when the item is made; it tints the enchant and the first two lore lines and sets the orb colours. Red is shown."
   },
@@ -7998,7 +7998,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/SpringtideScytheItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/SpringtideScytheItem.kt",
    "cls": "SpringtideScytheItem"
   },
   {
@@ -8047,7 +8047,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/StormveilReaperItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/scythe/StormveilReaperItem.kt",
    "cls": "StormveilReaperItem"
   },
   {
@@ -8088,7 +8088,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/shield/FrozenFlareShieldItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/shield/FrozenFlareShieldItem.kt",
    "cls": "FrozenFlareShieldItem"
   },
   {
@@ -8136,7 +8136,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/spear/AuraiGaleSpearItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/spear/AuraiGaleSpearItem.kt",
    "cls": "AuraiGaleSpearItem"
   },
   {
@@ -8186,7 +8186,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/spear/ParadoxSpearItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/spear/ParadoxSpearItem.kt",
    "cls": "ParadoxSpearItem"
   },
   {
@@ -8231,7 +8231,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/spear/VerdantTravelerSpearItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/spear/VerdantTravelerSpearItem.kt",
    "cls": "VerdantTravelerSpearItem"
   },
   {
@@ -8279,7 +8279,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/trident/NightmareGlaiveItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/trident/NightmareGlaiveItem.kt",
    "cls": "NightmareGlaiveItem"
   },
   {
@@ -8321,7 +8321,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/trident/RosaliaGlaiveItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/trident/RosaliaGlaiveItem.kt",
    "cls": "RosaliaGlaiveItem"
   },
   {
@@ -8347,7 +8347,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/PaintballCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/PaintballCollectibleItemNest.kt",
    "cls": "BluePaintballCollectibleItem"
   },
   {
@@ -8373,7 +8373,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/collectible/PaintballCollectibleItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/collectible/PaintballCollectibleItemNest.kt",
    "cls": "RedPaintballCollectibleItem"
   },
   {
@@ -8404,7 +8404,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "OakReformationPouchItem"
   },
   {
@@ -8435,7 +8435,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "SpruceReformationPouchItem"
   },
   {
@@ -8466,7 +8466,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "BirchReformationPouchItem"
   },
   {
@@ -8497,7 +8497,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "JungleReformationPouchItem"
   },
   {
@@ -8528,7 +8528,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "AcaciaReformationPouchItem"
   },
   {
@@ -8559,7 +8559,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "DarkOakReformationPouchItem"
   },
   {
@@ -8590,7 +8590,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "MangroveReformationPouchItem"
   },
   {
@@ -8621,7 +8621,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "CherryReformationPouchItem"
   },
   {
@@ -8652,7 +8652,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/ReformationPouchItemNest.kt",
    "cls": "PaleOakReformationPouchItem"
   },
   {
@@ -8687,7 +8687,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/SuperAbsorbentSpongeItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/SuperAbsorbentSpongeItemNest.kt",
    "cls": "SuperAbsorbentWaterSpongeItem"
   },
   {
@@ -8722,7 +8722,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/nests/SuperAbsorbentSpongeItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/nests/SuperAbsorbentSpongeItemNest.kt",
    "cls": "SuperAbsorbentLavaSpongeItem"
   },
   {
@@ -8768,7 +8768,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
    "cls": "UnionAxiomMattockItem"
   },
   {
@@ -8814,7 +8814,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/tools/nests/AxiomItemNest.kt",
    "cls": "FluxAxiomMattockItem"
   },
   {
@@ -8852,7 +8852,7 @@
     "Infinity X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/CryoEggItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/CryoEggItem.kt",
    "cls": "CryoEggItem"
   },
   {
@@ -8890,7 +8890,7 @@
     "Infinity X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/IncendiaryEggItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/IncendiaryEggItem.kt",
    "cls": "IncendiaryEggItem"
   },
   {
@@ -8925,7 +8925,7 @@
     "Infinity X"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/UnstableEggItem.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/weapons/incursion/UnstableEggItem.kt",
    "cls": "UnstableEggItem"
   },
   {
@@ -8954,7 +8954,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "AlchemistArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -8984,7 +8984,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "BlacksmithArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9014,7 +9014,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "BuilderArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9044,7 +9044,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "CookArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9074,7 +9074,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "DiggerArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9104,7 +9104,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "FarmerArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9134,7 +9134,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "FishermanArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9164,7 +9164,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "HunterArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9194,7 +9194,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "LumberjackArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9224,7 +9224,7 @@
     "Unbreaking X"
    ],
    "enchantsHidden": true,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/misc/jobs/ArchiveOfAstralisItemNest.kt",
    "cls": "MinerArchiveOfAstralisItem",
    "note": "The boost is 2% to 5%, rolled when the book is made (3% shown). Books from Christmas 2025 presents roll 3% most often."
   },
@@ -9257,7 +9257,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ArchaelSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ArchaelSet.kt",
    "cls": "ArchaelSet",
    "upgrades": {
     "path": [
@@ -9294,7 +9294,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L110"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L110"
    }
   },
   {
@@ -9329,7 +9329,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9389,7 +9389,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9424,7 +9424,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9484,7 +9484,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9519,7 +9519,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9579,7 +9579,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9616,7 +9616,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9679,7 +9679,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9715,7 +9715,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9774,7 +9774,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9810,7 +9810,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9870,7 +9870,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9906,7 +9906,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/AvalonSet.kt",
    "cls": "AvalonSet",
    "upgrades": {
     "path": [
@@ -9957,7 +9957,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L121"
    }
   },
   {
@@ -9993,7 +9993,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/BlitzSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/BlitzSet.kt",
    "cls": "BlitzSet",
    "upgrades": {
     "path": [
@@ -10035,7 +10035,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L181"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L181"
    }
   },
   {
@@ -10071,7 +10071,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/BlitzSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/BlitzSet.kt",
    "cls": "BlitzSet",
    "upgrades": {
     "path": [
@@ -10108,7 +10108,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L181"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L181"
    }
   },
   {
@@ -10150,7 +10150,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
    "cls": "FalterSet",
    "upgrades": {
     "path": [
@@ -10195,7 +10195,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
    }
   },
   {
@@ -10237,7 +10237,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
    "cls": "FalterSet",
    "upgrades": {
     "path": [
@@ -10282,7 +10282,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
    }
   },
   {
@@ -10326,7 +10326,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
    "cls": "FalterSet",
    "upgrades": {
     "path": [
@@ -10373,7 +10373,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
    }
   },
   {
@@ -10415,7 +10415,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/FalterSet.kt",
    "cls": "FalterSet",
    "upgrades": {
     "path": [
@@ -10454,7 +10454,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L142"
    }
   },
   {
@@ -10490,7 +10490,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
    "cls": "HarbingerSet",
    "upgrades": {
     "path": [
@@ -10555,7 +10555,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
    }
   },
   {
@@ -10589,7 +10589,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
    "cls": "HarbingerSet",
    "upgrades": {
     "path": [
@@ -10646,7 +10646,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
    }
   },
   {
@@ -10682,7 +10682,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
    "cls": "HarbingerSet",
    "upgrades": {
     "path": [
@@ -10744,7 +10744,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
    }
   },
   {
@@ -10780,7 +10780,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
    "cls": "HarbingerSet",
    "upgrades": {
     "path": [
@@ -10846,7 +10846,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
    }
   },
   {
@@ -10882,7 +10882,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/HarbingerSet.kt",
    "cls": "HarbingerSet",
    "upgrades": {
     "path": [
@@ -10934,7 +10934,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L224"
    }
   },
   {
@@ -10976,7 +10976,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
    "cls": "KazkanSet",
    "upgrades": {
     "path": [
@@ -11044,7 +11044,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
    }
   },
   {
@@ -11083,7 +11083,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
    "cls": "KazkanSet",
    "upgrades": {
     "path": [
@@ -11138,7 +11138,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
    }
   },
   {
@@ -11176,7 +11176,7 @@
     "Unbreaking VII"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
    "cls": "KazkanSet",
    "upgrades": {
     "path": [
@@ -11220,7 +11220,7 @@
       "stats": {}
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
    }
   },
   {
@@ -11252,7 +11252,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/KazkanSet.kt",
    "cls": "KazkanSet",
    "upgrades": {
     "path": [
@@ -11303,7 +11303,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L195"
    }
   },
   {
@@ -11336,7 +11336,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11376,7 +11376,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11409,7 +11409,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11449,7 +11449,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11482,7 +11482,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11522,7 +11522,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11557,7 +11557,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11599,7 +11599,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11641,7 +11641,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11684,7 +11684,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11721,7 +11721,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11760,7 +11760,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11797,7 +11797,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MagmaticSet.kt",
    "cls": "MagmaticSet",
    "upgrades": {
     "path": [
@@ -11836,7 +11836,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L51"
    }
   },
   {
@@ -11874,7 +11874,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -11958,7 +11958,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -11992,7 +11992,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -12065,7 +12065,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -12099,7 +12099,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -12172,7 +12172,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -12208,7 +12208,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -12286,7 +12286,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -12323,7 +12323,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -12402,7 +12402,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -12439,7 +12439,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/MelukaSet.kt",
    "cls": "MelukaSet",
    "upgrades": {
     "path": [
@@ -12518,7 +12518,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L79"
    }
   },
   {
@@ -12556,7 +12556,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
    "cls": "ReforgedSet",
    "upgrades": {
     "path": [
@@ -12600,7 +12600,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
    }
   },
   {
@@ -12636,7 +12636,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
    "cls": "ReforgedSet",
    "upgrades": {
     "path": [
@@ -12676,7 +12676,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
    }
   },
   {
@@ -12712,7 +12712,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
    "cls": "ReforgedSet",
    "upgrades": {
     "path": [
@@ -12752,7 +12752,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
    }
   },
   {
@@ -12792,7 +12792,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ReforgedSet.kt",
    "cls": "ReforgedSet",
    "upgrades": {
     "path": [
@@ -12838,7 +12838,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L152"
    }
   },
   {
@@ -12877,7 +12877,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
    "cls": "ValleySet",
    "upgrades": {
     "path": [
@@ -12937,7 +12937,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
    }
   },
   {
@@ -12977,7 +12977,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
    "cls": "ValleySet",
    "upgrades": {
     "path": [
@@ -13038,7 +13038,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
    }
   },
   {
@@ -13073,7 +13073,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
    "cls": "ValleySet",
    "upgrades": {
     "path": [
@@ -13133,7 +13133,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
    }
   },
   {
@@ -13171,7 +13171,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
    "cls": "ValleySet",
    "upgrades": {
     "path": [
@@ -13231,7 +13231,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
    }
   },
   {
@@ -13266,7 +13266,7 @@
     "Mending"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/ValleySet.kt",
    "cls": "ValleySet",
    "upgrades": {
     "path": [
@@ -13317,7 +13317,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L164"
    }
   },
   {
@@ -13354,7 +13354,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13397,7 +13397,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13434,7 +13434,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13477,7 +13477,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13514,7 +13514,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13557,7 +13557,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13596,7 +13596,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13641,7 +13641,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13678,7 +13678,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13719,7 +13719,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13754,7 +13754,7 @@
     "Unbreaking V"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VenomSet.kt",
    "cls": "VenomSet",
    "upgrades": {
     "path": [
@@ -13793,7 +13793,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L66"
    }
   },
   {
@@ -13830,7 +13830,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -13872,7 +13872,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -13909,7 +13909,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -13951,7 +13951,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -13988,7 +13988,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14030,7 +14030,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -14067,7 +14067,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14109,7 +14109,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -14151,7 +14151,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14202,7 +14202,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -14240,7 +14240,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14286,7 +14286,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -14324,7 +14324,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14370,7 +14370,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   },
   {
@@ -14410,7 +14410,7 @@
     "Unbreaking VI"
    ],
    "enchantsHidden": false,
-   "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
+   "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/items/astral/sets/VerdantSet.kt",
    "cls": "VerdantSet",
    "upgrades": {
     "path": [
@@ -14459,7 +14459,7 @@
       }
      }
     ],
-    "source": "https://github.com/LumaLibre/LumaItems/blob/19587d5/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
+    "source": "https://github.com/LumaLibre/LumaItems/blob/e965243/src/main/java/dev/lumas/lumaitems/configuration/files/AstralYml.kt#L251"
    }
   }
  ]
