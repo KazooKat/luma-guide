@@ -45,7 +45,10 @@ function column(layerId, rx, rz, x, z) {
 }
 const written = (log) => Number(/: (\d+) written/.exec(log)[1]);
 
-describe('ingesting Xaero folders', () => {
+// Every test here starts the script at least once, some several times: allow for a slow CI machine.
+const SLOW = { timeout: 60_000 };
+
+describe('ingesting Xaero folders', SLOW, () => {
   it('builds a map from one folder', () => {
     const a = folder('a', {
       '0_0': [[{ cx: 0, cz: 0, block: 'minecraft:stone', height: 70, biome: 'lumaevents:wyck/plains' }, { cx: 1, cz: 0, block: 'minecraft:sand', height: 60, biome: 'lumaevents:wyck/plains', water: 4 }], DAY1],
@@ -127,8 +130,10 @@ describe('ingesting Xaero folders', () => {
       const name = `${m1.layers[0].levels[0][k]}_${m1.layers[0].levels[0][k + 1]}.bin`;
       const t1 = decodeTile(readFileSync(join(one, 'out', 't', 'surface', '0', name)));
       const t2 = decodeTile(readFileSync(join(two, 'out', 't', 'surface', '0', name)));
-      expect(Array.from(t1.block, (b) => m1.blocks[b])).toEqual(Array.from(t2.block, (b) => m2.blocks[b]));
-      expect(t1.height).toEqual(t2.height);
+      // The two maps number their blocks in the order they met them, so compare names (as a loop: these are big).
+      let different = 0;
+      for (let i = 0; i < t1.block.length; i++) if (m1.blocks[t1.block[i]] !== m2.blocks[t2.block[i]] || (t1.block[i] && t1.height[i] !== t2.height[i])) different++;
+      expect(different, name).toBe(0);
     }
   });
 
@@ -158,7 +163,7 @@ describe('ingesting Xaero folders', () => {
   });
 });
 
-describe('colours from the game\'s own textures', () => {
+describe('colours from the game\'s own textures', SLOW, () => {
   const run = (...args) => execFileSync(process.execPath, [SCRIPT, '--out', join(root, 'tex-out'), '--state', join(root, 'tex-state'), ...args], { encoding: 'utf8' });
   const table = () => JSON.parse(readFileSync(join(root, 'tex-out', 'meta.json'), 'utf8'));
   const tallies = () => JSON.parse(readFileSync(join(root, 'tex-state', 'colour-samples.json'), 'utf8'));

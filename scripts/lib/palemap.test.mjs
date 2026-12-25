@@ -131,23 +131,27 @@ function sampleTile(seed = 1) {
   for (let k = 0; k < TILE; k++) tile.west[k] = k % 7 ? 80 - (k % 90) : NO_HEIGHT;
   return tile;
 }
-const mapped = (tile, plane) => Array.from(tile[plane]).filter((_, i) => tile.block[i]);
+// Whole planes are compared as bytes: deep equality over 262,144 elements is far too slow on CI.
+const bytes = (typed) => Buffer.from(typed.buffer, typed.byteOffset, typed.byteLength);
+const PLANES_KEPT = ['block', 'biome', 'overlay', 'depth', 'north', 'west'];
+/** The tile's heights where it is mapped (the height of an unmapped column is not kept). */
+const heights = (tile) => bytes(tile.height.map((h, i) => (tile.block[i] ? h : 0)));
+function expectSameTile(seen, tile) {
+  for (const plane of PLANES_KEPT) expect(bytes(seen[plane]).equals(bytes(tile[plane])), plane).toBe(true);
+  expect(heights(seen).equals(heights(tile)), 'height').toBe(true);
+}
 
 describe('map tiles', () => {
   const tile = sampleTile();
   const packed = encodeTile(tile);
 
   it('survive a round trip through the build script', () => {
-    const back = decodeTile(packed);
-    for (const plane of ['block', 'biome', 'overlay', 'depth', 'north', 'west']) expect(back[plane]).toEqual(tile[plane]);
-    expect(mapped(back, 'height')).toEqual(mapped(tile, 'height'));
+    expectSameTile(decodeTile(packed), tile);
   });
   it('are read identically by the site', async () => {
     const raw = await inflate(new Uint8Array(packed));
     expect(Buffer.from(raw).equals(inflateSync(packed))).toBe(true);
-    const seen = decodeTileInBrowser(raw);
-    for (const plane of ['block', 'biome', 'overlay', 'depth', 'north', 'west']) expect(seen[plane]).toEqual(tile[plane]);
-    expect(mapped(seen, 'height')).toEqual(mapped(tile, 'height'));
+    expectSameTile(decodeTileInBrowser(raw), tile);
   });
   it('are rejected by the site when they are something else', () => {
     expect(() => decodeTileInBrowser(new Uint8Array(100))).toThrow(/not a Pale Side map tile/);
@@ -175,8 +179,8 @@ describe('map tiles', () => {
     const t = blankTile();
     setBorder(t, north, west, corner);
     expect(t.north[0]).toBe(corner.south[TILE - 1]);
-    expect([...t.north.subarray(1)]).toEqual([...north.south]);
-    expect([...t.west]).toEqual([...west.east]);
+    expect(bytes(t.north.subarray(1)).equals(bytes(north.south))).toBe(true);
+    expect(bytes(t.west).equals(bytes(west.east))).toBe(true);
     setBorder(t, undefined, west, undefined);
     expect(t.north.every((h) => h === NO_HEIGHT)).toBe(true);
   });
@@ -199,8 +203,8 @@ describe('capture times', () => {
     const b = new Uint32Array(1024).fill(4294967295);
     const back = decodeStamps(encodeStamps(new Map([['-3_2', a], ['0_-1', b]])));
     expect([...back.keys()].sort()).toEqual(['-3_2', '0_-1']);
-    expect(back.get('-3_2')).toEqual(a);
-    expect(back.get('0_-1')).toEqual(b);
+    expect(bytes(back.get('-3_2')).equals(bytes(a))).toBe(true);
+    expect(bytes(back.get('0_-1')).equals(bytes(b))).toBe(true);
   });
 });
 
