@@ -11,6 +11,7 @@ import eventLive from './data/event-live.json';
 
 type ItemsTabType = typeof import('./tabs/ItemsTab').ItemsTab;
 type EventTabType = typeof import('./tabs/EventTab').EventTab;
+type PaleSideTabType = typeof import('./tabs/PaleSideTab').PaleSideTab;
 
 /** The item glossary (and its ~360 KB of item data) loads only when the Items tab is opened. */
 function LazyItems(props: Parameters<ItemsTabType>[0]) {
@@ -34,9 +35,21 @@ function LazyEvent(props: Parameters<EventTabType>[0]) {
   return Tab ? <Tab {...props} /> : <p class="note" aria-live="polite">Loading the event…</p>;
 }
 
+/** The Pale Side map is reached by link only (#/paleside): it has no tab until you are on it. */
+function LazyPaleSide(props: Parameters<PaleSideTabType>[0]) {
+  const [Tab, setTab] = useState<PaleSideTabType | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    import('./tabs/PaleSideTab').then((m) => setTab(() => m.PaleSideTab)).catch(() => setFailed(true));
+  }, []);
+  if (failed) return <section class="card"><p>The map didn't load. Check your connection and reload the page.</p></section>;
+  return Tab ? <Tab {...props} /> : <p class="note" aria-live="polite">Loading the map…</p>;
+}
+
 export function App() {
-  const [section = 'jobs', sub, extra] = useRoute();
-  const tab = section === 'items' || section === 'relics' || section === 'event' ? section : 'jobs';
+  const route = useRoute();
+  const [section = 'jobs', sub, extra] = route;
+  const tab = section === 'items' || section === 'relics' || section === 'event' || section === 'paleside' ? section : 'jobs';
   return (
     <>
       <header class="topbar">
@@ -50,21 +63,28 @@ export function App() {
           <a class="tab" href="#/items" aria-current={tab === 'items' ? 'page' : undefined}>Items</a>
           <a class="tab" href="#/relics" aria-current={tab === 'relics' ? 'page' : undefined}>Relics</a>
           {eventLive.listed && <a class="tab" href="#/event" aria-current={tab === 'event' ? 'page' : undefined}>{eventLive.name}</a>}
+          {tab === 'paleside' && <a class="tab" href="#/paleside" aria-current="page">Pale Side</a>}
         </nav>
         <div class="spacer" />
         <ThemeToggle />
         <SuggestButton />
       </header>
-      <main>
-        {tab === 'jobs' ? <JobsTab jobSlug={sub} />
-          : tab === 'relics' ? <RelicsTab />
-          : tab === 'event' ? <LazyEvent sub={sub} extra={extra} />
-          : <LazyItems sub={sub} extra={extra} />}
-      </main>
-      <footer class="site">
-        <span>Fan-made guide, not affiliated with LumaMC. Minecraft icons © Mojang.</span>
-        <span>Job pay last read from /jobs browse on {DATA_DATE}.</span>
-      </footer>
+      {tab === 'paleside' ? (
+        <main class="pm-main"><LazyPaleSide route={route.slice(1)} /></main>
+      ) : (
+        <>
+          <main>
+            {tab === 'jobs' ? <JobsTab jobSlug={sub} />
+              : tab === 'relics' ? <RelicsTab />
+              : tab === 'event' ? <LazyEvent sub={sub} extra={extra} />
+              : <LazyItems sub={sub} extra={extra} />}
+          </main>
+          <footer class="site">
+            <span>Fan-made guide, not affiliated with LumaMC. Minecraft icons © Mojang.</span>
+            <span>Job pay last read from /jobs browse on {DATA_DATE}.</span>
+          </footer>
+        </>
+      )}
     </>
   );
 }

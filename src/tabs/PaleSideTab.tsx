@@ -1,0 +1,413 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { formatLink, parseLink, type LinkState } from '../lib/palemap/link';
+import { buildPalette, css, type Mode, type Style } from '../lib/palemap/paint';
+import { biomeName, blockName, decodeIndex, entries, findKey, parseCoords, places, suggest, type Entry, type SearchIndex } from '../lib/palemap/search';
+import { inflate, type LayerMeta, type MapMeta } from '../lib/palemap/tile';
+import { MapView, fitView, type Sample, type View } from '../lib/palemap/view';
+
+const BASE = `${import.meta.env.BASE_URL}paleside/`;
+const MODES: { id: Mode; label: string }[] = [
+  { id: 'map', label: 'Map' },
+  { id: 'biome', label: 'Biomes' },
+  { id: 'height', label: 'Height' },
+];
+const PLACES_SHOWN = 30;
+const num = (n: number) => n.toLocaleString('en-US');
+
+function layerLabel(layer: LayerMeta): string {
+  if (layer.id === 'surface') return 'Surface';
+  if (!layer.y) return 'Caves, every depth';
+  // Xaero scans a cave layer downwards from the top of its 16-block band, so that is the highest block it can hold.
+  return `Caves, Y ${layer.y[1]} and below`;
+}
+
+/** "23 to 25 Dec 2026" from two ISO dates. */
+function dateRange([from, to]: [string, string]): string {
+  const fmt = (iso: string, opts: Intl.DateTimeFormatOptions) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { timeZone: 'UTC', ...opts });
+  if (from === to) return fmt(to, { day: 'numeric', month: 'short', year: 'numeric' });
+  const sameMonth = from.slice(0, 7) === to.slice(0, 7);
+  return `${fmt(from, sameMonth ? { day: 'numeric' } : { day: 'numeric', month: 'short' })} to ${fmt(to, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+}
+
+/** What a column is, in words: "Grass Block", or "Water over Sand, 7 deep". */
+function describe(meta: MapMeta, s: Sample): string {
+  const block = blockName(meta.blocks[s.block]);
+  if (!s.overlay) return block;
+  const depth = s.depth >= meta.maxDepth ? `${meta.maxDepth}+ deep` : `${s.depth} deep`;
+  return `${blockName(meta.blocks[s.overlay])} over ${block}, ${depth}`;
+}
+
+export function PaleSideTab({ route }: { route: string[] }) {
+  const initial = useRef(parseLink(route)).current;
+  const [meta, setMeta] = useState<MapMeta | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [layerId, setLayerId] = useState(initial.layer ?? 'surface');
+  const [mode, setMode] = useState<Mode>(initial.mode ?? 'map');
+  const [find, setFind] = useState<string | null>(initial.find ?? null);
+  const [pin, setPin] = useState<[number, number] | null>(initial.pin ?? null);
+  const [query, setQuery] = useState('');
+  const [index, setIndex] = useState<SearchIndex | null>(null);
+  const [hover, setHover] = useState<{ sample: Sample | null; x: number; z: number } | null>(null);
+  const [dataTick, setDataTick] = useState(0);
+  const [copied, setCopied] = useState('');
+
+  const stage = useRef<HTMLDivElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const scaleBar = useRef<HTMLDivElement>(null);
+  const map = useRef<MapView | null>(null);
+  const indexes = useRef(new Map<string, Promise<SearchIndex>>());
+  const lastLink = useRef('');
+  const state = useRef<Omit<LinkState, 'x' | 'z' | 'zoom'>>({ layer: layerId, mode, find, pin });
+  state.current = { layer: layerId, mode, find, pin };
+
+  const layer = useMemo(() => meta?.layers.find((l) => l.id === layerId) ?? meta?.layers[0] ?? null, [meta, layerId]);
+  const palette = useMemo(() => (meta ? buildPalette(meta) : null), [meta]);
+
+  useEffect(() => {
+    fetch(`${BASE}meta.json`)
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then(setMeta)
+      .catch(() => setFailed(true));
+  }, []);
+
+  // The map fills the window below the site's top bar, however tall that is (it wraps on phones).
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const bar = document.querySelector('.topbar');
+    if (!bar || !root.current) return;
+    const fit = () => root.current?.style.setProperty('--pm-top', `${bar.getBoundingClientRect().height}px`);
+    const watch = new ResizeObserver(fit);
+    watch.observe(bar);
+    fit();
+    return () => watch.disconnect();
+  }, [meta]);
+
+  // The address follows the view (replaceState: panning must not fill the back button's history).
+  const writeLink = useCallback(() => {
+    const v = map.current?.view;
+    if (!v) return;
+    const link = formatLink({ ...state.current, x: v.x, z: v.z, zoom: Math.log2(v.scale) });
+    if (link === lastLink.current) return;
+    lastLink.current = link;
+    history.replaceState(null, '', link);
+  }, []);
+
+  /** How much of the stage the side panel covers on the left (0 when it sits above the map on small screens). */
+  const inset = () => {
+    const p = panel.current;
+    const s = stage.current;
+    if (!p || !s || getComputedStyle(p).position !== 'absolute') return 0;
+    return p.getBoundingClientRect().right - s.getBoundingClientRect().left;
+  };
+  /** Shows a block rectangle in the part of the map the panel leaves free. */
+  const show = useCallback((bounds: [number, number, number, number], maxScale: number) => {
+    const m = map.current;
+    if (!m) return;
+    const [w, h] = m.size;
+    const left = inset();
+    const v = fitView(bounds, Math.max(120, w - left - 48), Math.max(120, h - 48), maxScale);
+    m.setView({ ...v, x: v.x - left / 2 / v.scale });
+  }, []);
+
+  useEffect(() => {
+    if (!meta || !palette || !canvas.current) return;
+    let timer = 0;
+    const view = new MapView({
+      canvas: canvas.current,
+      meta,
+      palette,
+      base: BASE,
+      onView(v: View) {
+        clearTimeout(timer);
+        timer = window.setTimeout(writeLink, 250);
+        const bar = scaleBar.current;
+        if (bar) {
+          // The longest round number of blocks (1, 2 or 5 times a power of ten) that fits in 140 px.
+          const most = 140 / v.scale;
+          const ten = 10 ** Math.floor(Math.log10(most));
+          const blocks = Math.max(1, ten * (most >= ten * 5 ? 5 : most >= ten * 2 ? 2 : 1));
+          bar.style.width = `${blocks * v.scale}px`;
+          (bar.firstElementChild as HTMLElement).textContent = `${num(blocks)} ${blocks === 1 ? 'block' : 'blocks'}`;
+        }
+      },
+      onHover: setHover,
+      onPick: (x, z) => setPin([x, z]),
+      onData: () => setDataTick((t) => t + 1),
+    });
+    map.current = view;
+    const start = meta.layers.find((l) => l.id === state.current.layer) ?? meta.layers[0];
+    view.setLayer(start);
+    if (initial.x !== undefined && initial.z !== undefined && initial.zoom !== undefined) view.setView({ x: initial.x, z: initial.z, scale: 2 ** initial.zoom });
+    else show(start.bounds, 1);
+    return () => {
+      clearTimeout(timer);
+      view.destroy();
+      map.current = null;
+    };
+  }, [meta, palette]);
+
+  // A link opened while the map is already showing (pasted into the address bar, or the back button).
+  useEffect(() => {
+    if (!map.current || location.hash === lastLink.current) return;
+    const link = parseLink(route);
+    setLayerId(link.layer ?? 'surface');
+    setMode(link.mode ?? 'map');
+    setFind(link.find ?? null);
+    setPin(link.pin ?? null);
+    if (link.x !== undefined && link.z !== undefined && link.zoom !== undefined) map.current.setView({ x: link.x, z: link.z, scale: 2 ** link.zoom });
+  }, [route.join('/')]);
+
+  useEffect(() => {
+    if (!meta || !layer) return;
+    map.current?.setLayer(layer);
+    setIndex(null);
+    let current = true;
+    let loading = indexes.current.get(layer.id);
+    if (!loading) {
+      loading = fetch(`${BASE}i/${layer.id}.bin`)
+        .then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(new Error(String(r.status)))))
+        .then(inflate)
+        .then(decodeIndex);
+      indexes.current.set(layer.id, loading);
+    }
+    loading.then((i) => current && setIndex(i)).catch(() => indexes.current.delete(layer.id));
+    return () => {
+      current = false;
+    };
+  }, [meta, layer]);
+
+  const all = useMemo(() => (meta && index ? entries(meta, index) : []), [meta, index]);
+  const found = useMemo(() => (find ? all.find((e) => findKey(e) === find) ?? null : null), [all, find]);
+  const spots = useMemo(() => (found && index ? places(found.key, index.cellShift) : []), [found, index]);
+
+  useEffect(() => {
+    const m = map.current;
+    if (!m || !meta || !layer) return;
+    const style: Style = { mode, matchBlock: null, matchBiome: 0, heights: layer.heights };
+    if (find) {
+      const id = find.slice(find.indexOf(':') + 1);
+      if (find.startsWith('biome:')) style.matchBiome = Math.max(0, meta.biomes.indexOf(id));
+      else {
+        style.matchBlock = new Uint8Array(meta.blocks.length);
+        const at = meta.blocks.indexOf(id);
+        if (at > 0) style.matchBlock[at] = 1;
+      }
+    }
+    m.setStyle(style, `${layer.id}|${mode}|${find ?? ''}`);
+    m.setMarks(found?.key ?? null);
+    m.setPin(pin);
+    writeLink();
+  }, [meta, layer, mode, find, found, pin]);
+
+  const pinned = useMemo(() => (pin && map.current ? map.current.sample(pin[0], pin[1]) : null), [pin, dataTick, layer]);
+  const typed = useMemo(() => parseCoords(query), [query]);
+  const matches = useMemo(() => suggest(all, query), [all, query]);
+  const biomeList = useMemo(() => all.filter((e) => e.kind === 'biome'), [all]);
+
+  const choose = (e: Entry) => {
+    setFind(findKey(e));
+    setQuery('');
+  };
+  const goTo = (x: number, z: number) => {
+    setPin([x, z]);
+    setQuery('');
+    const m = map.current;
+    if (!m) return;
+    const scale = Math.max(m.view.scale, 2);
+    m.setView({ x: x + 0.5 - inset() / 2 / scale, z: z + 0.5, scale });
+  };
+  const copy = (what: string, text: string) => {
+    navigator.clipboard?.writeText(text).then(
+      () => {
+        setCopied(what);
+        setTimeout(() => setCopied(''), 1600);
+      },
+      () => setCopied(''),
+    );
+  };
+
+  if (failed) return <section class="card"><p>The map didn't load. Check your connection and reload the page.</p></section>;
+  if (!meta || !layer || !palette) return <p class="note" aria-live="polite">Loading the map…</p>;
+
+  const layersShown = meta.layers.filter((l) => !l.sparse || l.id === layer.id);
+  return (
+    <div class="pm" ref={root}>
+      <div class="pm-stage" ref={stage}>
+        <canvas ref={canvas} tabIndex={0} aria-label="Map of the Pale Side. Drag to move, scroll to zoom, arrow keys and plus or minus also work." />
+        <div class="pm-zoom">
+          <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => map.current?.zoomAt(2)}>+</button>
+          <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => map.current?.zoomAt(0.5)}>−</button>
+          <button type="button" class="wide" onClick={() => show(layer.bounds, 1)}>Whole map</button>
+        </div>
+        <div class="pm-scale" ref={scaleBar} aria-hidden="true"><span /></div>
+        <div class="pm-readout mono" aria-live="off">
+          {hover?.sample ? (
+            <>
+              <b>X {hover.sample.x}</b> <b>Z {hover.sample.z}</b> <b>Y {hover.sample.y}</b>
+              <span>{describe(meta, hover.sample)}</span>
+              {hover.sample.biome > 0 && <span>{biomeName(meta.biomes[hover.sample.biome])}</span>}
+            </>
+          ) : hover ? (
+            <>
+              <b>X {hover.x}</b> <b>Z {hover.z}</b> <span>not explored</span>
+            </>
+          ) : (
+            <span>Click or tap the map to drop a pin.</span>
+          )}
+        </div>
+      </div>
+
+      <aside class="pm-panel" ref={panel} aria-label="Map tools">
+        <header>
+          <h1>The Pale Side</h1>
+          <p class="small muted">
+            {num(layer.chunks)} chunks explored, mapped {dateRange(meta.mapped)}.
+          </p>
+        </header>
+
+        <div class="pm-search">
+          <input
+            class="search"
+            type="search"
+            placeholder="Find a block, a biome, or type X Z"
+            aria-label="Find a block, a biome, or coordinates"
+            value={query}
+            onInput={(e) => setQuery((e.target as HTMLInputElement).value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') setQuery('');
+              if (e.key !== 'Enter') return;
+              if (typed) goTo(typed.x, typed.z);
+              else if (matches[0]) choose(matches[0]);
+            }}
+          />
+          {query.trim() !== '' && (
+            <ul class="pm-list" aria-label="Matches">
+              {typed && (
+                <li>
+                  <button type="button" onClick={() => goTo(typed.x, typed.z)}>
+                    <span>Go to X {typed.x}, Z {typed.z}</span>
+                  </button>
+                </li>
+              )}
+              {matches.map((e) => (
+                <li key={findKey(e)}>
+                  <button type="button" onClick={() => choose(e)}>
+                    <span>
+                      {e.name} <small>{e.kind}</small>
+                    </span>
+                    <small class="mono">{num(e.total)}</small>
+                  </button>
+                </li>
+              ))}
+              {!typed && !matches.length && <li class="pm-empty">{index ? 'Nothing on this layer matches. Try another layer.' : 'Loading the search list…'}</li>}
+            </ul>
+          )}
+        </div>
+
+        {find && (
+          <section class="pm-found" aria-live="polite">
+            <div class="pm-found-head">
+              <span class="swatch" />
+              <b>{find.startsWith('biome:') ? biomeName(find.slice(6)) : blockName(find.slice(6))}</b>
+              <button type="button" class="link-btn" onClick={() => setFind(null)}>Clear</button>
+            </div>
+            {found ? (
+              <>
+                <p class="small muted">
+                  {num(found.total)} blocks in {num(spots.length)} {spots.length === 1 ? 'place' : 'places'}, shown in yellow.
+                </p>
+                <ul class="pm-list">
+                  {spots.slice(0, PLACES_SHOWN).map((p) => (
+                    <li key={`${p.x},${p.z}`}>
+                      <button type="button" onClick={() => show([p.bounds[0] - 24, p.bounds[1] - 24, p.bounds[2] + 24, p.bounds[3] + 24], 4)}>
+                        <span class="mono">X {p.x}, Z {p.z}</span>
+                        <small class="mono">{num(p.count)}</small>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+                {spots.length > PLACES_SHOWN && <p class="small muted">And {num(spots.length - PLACES_SHOWN)} smaller places.</p>}
+              </>
+            ) : (
+              <p class="small muted">{index ? `None on this layer (${layerLabel(layer)}).` : 'Loading the search list…'}</p>
+            )}
+          </section>
+        )}
+
+        {pin && (
+          <section class="pm-pin">
+            <div class="pm-found-head">
+              <b class="mono">
+                X {pin[0]}, Z {pin[1]}
+                {pinned ? `, Y ${pinned.y}` : ''}
+              </b>
+              <button type="button" class="link-btn" onClick={() => setPin(null)}>Remove pin</button>
+            </div>
+            {pinned ? (
+              <p class="small">
+                {describe(meta, pinned)}
+                {pinned.biome > 0 && ` in ${biomeName(meta.biomes[pinned.biome])}`}
+                {pinned.every > 1 && <span class="muted"> (zoom in for the exact block)</span>}
+              </p>
+            ) : (
+              <p class="small muted">Not explored on this layer, or still loading.</p>
+            )}
+            <div class="chips">
+              <button type="button" class="chip" onClick={() => copy('coords', pinned ? `${pin[0]} ${pinned.y} ${pin[1]}` : `${pin[0]} ${pin[1]}`)}>
+                {copied === 'coords' ? 'Copied' : 'Copy coordinates'}
+              </button>
+              {pinned && (
+                <button type="button" class="chip" onClick={() => setFind(`block:${meta.blocks[pinned.overlay || pinned.block]}`)}>
+                  Find more {blockName(meta.blocks[pinned.overlay || pinned.block])}
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+
+        <div class="pm-controls">
+          <label class="field">
+            Layer
+            <select value={layer.id} onChange={(e) => setLayerId((e.target as HTMLSelectElement).value)}>
+              {layersShown.map((l) => (
+                <option key={l.id} value={l.id}>{layerLabel(l)}</option>
+              ))}
+            </select>
+          </label>
+          <div class="field" role="group" aria-label="View">
+            View
+            <div class="chips">
+              {MODES.map((m) => (
+                <button key={m.id} type="button" class="chip" aria-pressed={mode === m.id} onClick={() => setMode(m.id)}>{m.label}</button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <details class="pm-biomes" open={mode === 'biome'}>
+          <summary>Biomes on this layer{biomeList.length ? ` (${biomeList.length})` : ''}</summary>
+          <ul class="pm-list">
+            {biomeList.map((e) => (
+              <li key={e.id}>
+                <button type="button" aria-pressed={find === findKey(e)} onClick={() => setFind(find === findKey(e) ? null : findKey(e))}>
+                  <span>
+                    <i class="swatch" style={{ background: css(palette.biome[e.index]) }} /> {e.name}
+                  </span>
+                  <small class="mono">{((100 * e.total) / layer.columns).toFixed(1)}%</small>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        <footer class="small muted">
+          <button type="button" class="link-btn" onClick={() => { writeLink(); copy('link', location.href); }}>
+            {copied === 'link' ? 'Link copied' : 'Copy a link to this view'}
+          </button>
+          <p>Made from players' Xaero's World Map data, so it only shows where someone has been. Fan-made, not affiliated with LumaMC.</p>
+        </footer>
+      </aside>
+    </div>
+  );
+}

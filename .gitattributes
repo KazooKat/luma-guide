@@ -1,0 +1,3 @@
+# The Pale Side map and its ingest state are compared byte for byte by scripts/build-palemap.mjs: never convert line endings.
+public/paleside/** -text
+data/palemap/** -text

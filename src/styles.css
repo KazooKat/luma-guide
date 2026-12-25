@@ -769,3 +769,74 @@ small.block { display: block; }
 .books { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--border); }
 .books-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
 .books-row .field select { width: 100%; }
+
+/* ---------- Pale Side map (reached by link only: #/paleside) ---------- */
+:root { --pm-void: #0d0b13; }
+:root[data-theme='light'] { --pm-void: #d8d2e6; }
+.pm-main { max-width: none; padding: 0; display: block; }
+.pm-main > .note, .pm-main > .card { max-width: 560px; margin: 48px auto; }
+.pm { position: relative; height: calc(100dvh - var(--pm-top, 69px)); min-height: 420px; }
+.pm-stage { position: absolute; inset: 0; overflow: hidden; background: var(--pm-void); }
+.pm-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.pm-stage canvas:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pm-panel {
+  position: absolute; top: 12px; left: 12px; width: 340px; max-height: calc(100% - 68px); overflow: auto;
+  display: grid; gap: 16px; align-content: start; padding: 18px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent); backdrop-filter: blur(10px);
+  border: 1px solid var(--border); border-radius: 16px;
+}
+.pm-panel h1 { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: -0.02em; }
+.pm-panel header, .pm-panel footer, .pm-found, .pm-pin, .pm-search { display: grid; gap: 8px; }
+.pm-panel footer { justify-items: start; }
+.pm-search .search { width: 100%; flex: none; }
+.pm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; max-height: 248px; overflow: auto; }
+.pm-list button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 10px;
+  border: 0; border-radius: 8px; background: transparent; text-align: left; font-size: 14px; cursor: pointer;
+}
+.pm-list button:hover { background: var(--surface-2); }
+.pm-list button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.pm-list button[aria-pressed='true'] { background: var(--selected); color: var(--accent-strong); }
+.pm-list small { font-size: 12px; color: var(--muted); }
+.pm-list .swatch { margin-right: 6px; }
+.pm-empty { padding: 7px 10px; font-size: 13px; color: var(--muted); }
+.pm-found, .pm-pin { padding: 12px; border-radius: 12px; background: var(--surface-2); }
+.pm-found .pm-list button:hover { background: var(--surface); }
+.pm-found-head { display: flex; align-items: center; gap: 8px; }
+.pm-found-head b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pm-found-head .swatch { background: #ffdd33; flex: none; }
+.pm-controls { display: grid; gap: 12px; }
+.pm-controls select { width: 100%; }
+.pm-biomes summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-2); }
+.pm-biomes[open] summary { margin-bottom: 6px; }
+.pm-zoom { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+.pm-zoom button {
+  width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); font-size: 20px; font-weight: 600; line-height: 1;
+}
+.pm-zoom button.wide { width: auto; padding: 0 14px; font-size: 14px; }
+.pm-zoom button:hover { border-color: var(--accent); }
+.pm-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pm-scale {
+  position: absolute; right: 12px; bottom: 50px; height: 8px; pointer-events: none;
+  border: 2px solid #fff; border-top: 0; filter: drop-shadow(0 0 1px #000);
+}
+.pm-scale span {
+  position: absolute; right: 0; bottom: 10px; color: #fff; white-space: nowrap;
+  font: 600 12px/14px var(--mono); text-shadow: 0 0 3px #000, 0 0 3px #000;
+}
+.pm-readout {
+  position: absolute; left: 0; right: 0; bottom: 0; min-height: 38px; padding: 8px 14px 8px 364px;
+  display: flex; align-items: center; gap: 14px; overflow: hidden; white-space: nowrap; font-size: 13px;
+  background: color-mix(in srgb, var(--bar) 92%, transparent); border-top: 1px solid var(--border); color: var(--text-2);
+}
+.pm-readout b { color: var(--text); font-weight: 500; }
+/* The link-only tab is a fourth one: keep its two words on one line where the tabs share a phone's width. */
+.tab[href='#/paleside'] { white-space: nowrap; }
+@media (max-width: 640px) { .tabs:has(.tab[href='#/paleside']) .tab { padding-inline: 8px; } }
+@media (max-width: 760px) {
+  .pm { height: auto; min-height: 0; display: flex; flex-direction: column; }
+  .pm-stage { position: relative; inset: auto; height: 62dvh; min-height: 320px; }
+  .pm-panel { position: static; width: auto; max-height: none; border-radius: 0; border-width: 0 0 1px; backdrop-filter: none; }
+  .pm-readout { padding-left: 14px; gap: 10px; font-size: 12px; }
+}

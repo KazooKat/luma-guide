@@ -15,3 +15,6 @@ data/luma-events/
 .superpowers/
 # Wrangler local state
 .wrangler/
+# Raw Xaero's World Map folders dropped here to be ingested into the Pale Side map (npm run palemap).
+# The published map in public/paleside/ is the store; these are only needed for the run that ingests them.
+/mw$default*/

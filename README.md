@@ -127,6 +127,45 @@ citations but can't tell when the cited lines now say something else.
 
 `scripts/extract_log.py --log <path>` reads another log (including `.log.gz`).
 
+## The Pale Side map
+
+`#/paleside` is an interactive map of the Pale Side event dimension. No tab links to it: the tab only appears while
+you are on the page, so it is reached by link. That keeps it out of the navigation, not secret: this repository and
+the published site are public, and anyone who reads either can find it.
+
+The map is made from [Xaero's World Map](https://modrinth.com/mod/xaeros-world-map) save data, so it shows only what
+the contributing players have walked past. To add more:
+
+```sh
+# Copy the dimension's folder out of the game instance, e.g.
+#   <instance>/minecraft/xaero/world-map/Multiplayer_play.lumamc.net/lumaevents$pale_side_overworld/mw$default
+# to anywhere (folders named mw$default* in the repository root are git-ignored), then:
+npm run palemap -- 'path/to/mw$default'        # quote it: the name contains a $
+npm run palemap -- folderA folderB --dry       # --dry reads and reports without writing anything
+```
+
+The published map in `public/paleside/` is the store. Each run reads it back, lays the new folders over it chunk by
+chunk, and rebuilds the zoom levels, the search indexes and the colour table; unchanged files are left untouched, so a
+commit holds only the tiles that changed. A chunk is replaced only by a copy saved more recently (the save time of
+each chunk is kept in `data/palemap/chunks/`), so folders can be ingested in any order and re-ingesting one changes
+nothing. Once a folder is ingested it is no longer needed. Commit `public/paleside/` and `data/palemap/` together.
+
+- `npm run palemap` with no folder rebuilds levels, indexes and colours from what is published (after changing the
+  script). `--reset` throws the published map away and starts from the folders given.
+- **Colours** are the ones the game drew: where a folder includes Xaero's texture cache (`cache_<n>/`), the script
+  reads the colour of flat columns per block and biome and keeps the tallies in `data/palemap/colour-samples.json`.
+  Blocks never sampled fall back to an average of the vanilla texture from `data/palemap/vanilla-colours.json`
+  (`python scripts/build_palemap_vanilla.py <minecraft client jar>` regenerates it for a newer game version; needs
+  Pillow). The run prints how much of the map each method coloured and lists any block left without a colour.
+  A texture file is counted once; a newer texture of a region already counted adds its columns to the tallies again,
+  which is harmless because only the most common colour of each block is used.
+- **Limits.** Save times come from the zip files and are in the local time of the computer that wrote them, so
+  captures from players in different time zones can be ordered wrongly by a few hours. The reader accepts Xaero's
+  region save version 8.8 and texture cache version 0x30019 (World Map 1.47.5) and stops with an error on anything
+  else rather than guess. Cave layers are whatever the players' cave mode happened to record.
+- The formats are described at the top of `scripts/lib/palemap-format.mjs`; the viewer is `src/tabs/PaleSideTab.tsx`
+  and `src/lib/palemap/`.
+
 ## Suggestions
 
 The "Suggest an addition" button opens a GitHub issue form until `SUGGEST_FORM_URL` in `src/config.ts` is set.
