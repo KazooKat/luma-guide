@@ -806,17 +806,31 @@ small.block { display: block; }
 .pm-found-head b { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 .pm-found-head .swatch { background: #ffdd33; flex: none; }
 .pm-controls { display: grid; gap: 12px; }
-.pm-controls select { width: 100%; }
+.pm-height-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pm-height output { font-family: var(--mono); font-weight: 500; color: var(--text); }
+.pm-height input[type='range'] { width: 100%; height: 32px; padding: 0; border: 0; background: transparent; accent-color: var(--accent); }
+.pm-height-ends { display: flex; justify-content: space-between; margin-top: -8px; font-family: var(--mono); font-weight: 500; font-size: 11.5px; }
+.pm-height .chip { justify-self: start; }
+.pm-gl, .pm-gl canvas { position: absolute; inset: 0; }
+.pm-gl .pm-over { pointer-events: none; }
 .pm-biomes summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--text-2); }
 .pm-biomes[open] summary { margin-bottom: 6px; }
 .pm-zoom { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
-.pm-zoom button {
+.pm-turn { position: absolute; top: 62px; right: 12px; display: flex; gap: 6px; }
+.pm-turn svg { display: block; margin: auto; }
+.pm-note {
+  position: absolute; top: 62px; right: 12px; max-width: 260px; padding: 8px 12px; border-radius: 10px; font-size: 13px;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); border: 1px solid var(--border);
+}
+.pm-zoom button, .pm-turn button {
   width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); cursor: pointer;
   background: color-mix(in srgb, var(--surface) 94%, transparent); font-size: 20px; font-weight: 600; line-height: 1;
 }
 .pm-zoom button.wide { width: auto; padding: 0 14px; font-size: 14px; }
-.pm-zoom button:hover { border-color: var(--accent); }
-.pm-zoom button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pm-zoom button:hover, .pm-turn button:hover { border-color: var(--accent); }
+.pm-zoom button:focus-visible, .pm-turn button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pm-zoom button[aria-pressed='true'] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.pm-zoom button:disabled { opacity: 0.5; cursor: not-allowed; }
 .pm-scale {
   position: absolute; right: 12px; bottom: 50px; height: 8px; pointer-events: none;
   border: 2px solid #fff; border-top: 0; filter: drop-shadow(0 0 1px #000);
@@ -831,6 +845,7 @@ small.block { display: block; }
   background: color-mix(in srgb, var(--bar) 92%, transparent); border-top: 1px solid var(--border); color: var(--text-2);
 }
 .pm-readout b { color: var(--text); font-weight: 500; }
+.pm-narrow { display: none; }
 /* The link-only tab is a fourth one: keep its two words on one line where the tabs share a phone's width. */
 .tab[href='#/paleside'] { white-space: nowrap; }
 @media (max-width: 640px) { .tabs:has(.tab[href='#/paleside']) .tab { padding-inline: 8px; } }
@@ -839,4 +854,6 @@ small.block { display: block; }
   .pm-stage { position: relative; inset: auto; height: 62dvh; min-height: 320px; }
   .pm-panel { position: static; width: auto; max-height: none; border-radius: 0; border-width: 0 0 1px; backdrop-filter: none; }
   .pm-readout { padding-left: 14px; gap: 10px; font-size: 12px; }
+  .pm-wide { display: none; }
+  .pm-narrow { display: inline; }
 }

@@ -1,6 +1,7 @@
 // The Pale Side map keeps its state in the address so a spot, a search or a pin can be shared:
-//   #/paleside/@-120,340,1.5/layer=c4/view=biome/find=block:minecraft:chest/pin=-100,64
-// Every part is optional. The zoom is log2 of screen pixels per block.
+//   #/paleside/@-120,340,1.5/layer=c4/view=biome/3d=45,55/find=block:minecraft:chest/pin=-100,64
+// Every part is optional. The zoom is log2 of screen pixels per block; 3d is the compass bearing looked along
+// and how far below the horizon, in degrees.
 import type { Mode } from './paint';
 
 export interface LinkState {
@@ -12,9 +13,13 @@ export interface LinkState {
   /** "block:<id>" or "biome:<id>" */
   find: string | null;
   pin: [number, number] | null;
+  /** [bearing, tilt] in degrees when the map is shown in 3D. */
+  tilt: [number, number] | null;
 }
 
 const MODES: Mode[] = ['map', 'biome', 'height'];
+/** The flattest the 3D view goes, in degrees below the horizon. */
+export const MIN_TILT = 30;
 const ints = (text: string, n: number) => {
   const parts = text.split(',').map(Number);
   return parts.length === n && parts.every(Number.isFinite) ? parts : null;
@@ -37,6 +42,9 @@ export function parseLink(parts: string[]): Partial<LinkState> {
     } else if (part.startsWith('pin=')) {
       const v = ints(part.slice(4), 2);
       if (v) out.pin = [Math.round(v[0]), Math.round(v[1])];
+    } else if (part.startsWith('3d=')) {
+      const v = ints(part.slice(3), 2);
+      if (v) out.tilt = [((Math.round(v[0]) % 360) + 360) % 360, Math.max(MIN_TILT, Math.min(90, Math.round(v[1])))];
     }
   }
   return out;
@@ -46,6 +54,7 @@ export function formatLink(state: LinkState): string {
   const parts = [`@${Math.round(state.x)},${Math.round(state.z)},${Math.round(state.zoom * 10) / 10}`];
   if (state.layer !== 'surface') parts.push(`layer=${state.layer}`);
   if (state.mode !== 'map') parts.push(`view=${state.mode}`);
+  if (state.tilt) parts.push(`3d=${((Math.round(state.tilt[0]) % 360) + 360) % 360},${Math.round(state.tilt[1])}`);
   if (state.find) parts.push(`find=${state.find}`);
   if (state.pin) parts.push(`pin=${state.pin[0]},${state.pin[1]}`);
   // Commas, colons, equals and @ are fine in a fragment; only the slash inside biome ids has to be escaped.

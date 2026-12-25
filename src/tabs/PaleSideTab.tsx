@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { EVERY_DEPTH, heightStops, layerLabel, nearestStop } from '../lib/palemap/layers';
 import { formatLink, parseLink, type LinkState } from '../lib/palemap/link';
 import { buildPalette, css, type Mode, type Style } from '../lib/palemap/paint';
 import { biomeName, blockName, decodeIndex, entries, findKey, parseCoords, places, suggest, type Entry, type SearchIndex } from '../lib/palemap/search';
-import { inflate, type LayerMeta, type MapMeta } from '../lib/palemap/tile';
-import { MapView, fitView, type Sample, type View } from '../lib/palemap/view';
+import { inflate, type MapMeta } from '../lib/palemap/tile';
+import { MapView, fitView, type MapLike, type Sample, type View } from '../lib/palemap/view';
+import { MapView3D } from '../lib/palemap/view3d';
 
 const BASE = `${import.meta.env.BASE_URL}paleside/`;
 const MODES: { id: Mode; label: string }[] = [
@@ -13,13 +15,26 @@ const MODES: { id: Mode; label: string }[] = [
 ];
 const PLACES_SHOWN = 30;
 const num = (n: number) => n.toLocaleString('en-US');
+const rad = (degrees: number) => (degrees * Math.PI) / 180;
+const deg = (radians: number) => (radians * 180) / Math.PI;
 
-function layerLabel(layer: LayerMeta): string {
-  if (layer.id === 'surface') return 'Surface';
-  if (!layer.y) return 'Caves, every depth';
-  // Xaero scans a cave layer downwards from the top of its 16-block band, so that is the highest block it can hold.
-  return `Caves, Y ${layer.y[1]} and below`;
+/** What a link says about the view, as the map views take it. */
+function linkView(link: Partial<LinkState>): View | null {
+  if (link.x === undefined || link.z === undefined || link.zoom === undefined) return null;
+  return { x: link.x, z: link.z, scale: 2 ** link.zoom, ...(link.tilt ? { yaw: rad(link.tilt[0]), pitch: rad(link.tilt[1]) } : {}) };
 }
+
+const ICONS = {
+  left: 'M4.5 4v4.5H9M5 8.5A6 6 0 1 1 4.2 12',
+  right: 'M15.5 4v4.5H11M15 8.5A6 6 0 1 0 15.8 12',
+  flatter: 'M3 15h14M5.5 11l4.5-5 4.5 5',
+  steeper: 'M3 5h14M5.5 9l4.5 5 4.5-5',
+};
+const Icon = ({ d }: { d: string }) => (
+  <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d={d} />
+  </svg>
+);
 
 /** "23 to 25 Dec 2026" from two ISO dates. */
 function dateRange([from, to]: [string, string]): string {
@@ -50,16 +65,25 @@ export function PaleSideTab({ route }: { route: string[] }) {
   const [hover, setHover] = useState<{ sample: Sample | null; x: number; z: number } | null>(null);
   const [dataTick, setDataTick] = useState(0);
   const [copied, setCopied] = useState('');
+  const [three, setThree] = useState(!!initial.tilt);
+  /** Set when the browser turned out to have no WebGL 2, which the 3D view is drawn with. */
+  const [noGl, setNoGl] = useState(false);
 
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
+  const host = useRef<HTMLDivElement>(null);
+  const needle = useRef<SVGSVGElement>(null);
+  /** Where the map is looking, kept so the flat and 3D views can hand over to each other. */
+  const lastView = useRef<View | null>(linkView(initial));
+  /** The slider's layer while every cave depth is shown at once. */
+  const lastStop = useRef('surface');
   const panel = useRef<HTMLElement>(null);
   const scaleBar = useRef<HTMLDivElement>(null);
-  const map = useRef<MapView | null>(null);
+  const map = useRef<MapLike | null>(null);
   const indexes = useRef(new Map<string, Promise<SearchIndex>>());
   const lastLink = useRef('');
-  const state = useRef<Omit<LinkState, 'x' | 'z' | 'zoom'>>({ layer: layerId, mode, find, pin });
-  state.current = { layer: layerId, mode, find, pin };
+  const state = useRef({ layer: layerId, mode, find, pin, three });
+  state.current = { layer: layerId, mode, find, pin, three };
 
   const layer = useMemo(() => meta?.layers.find((l) => l.id === layerId) ?? meta?.layers[0] ?? null, [meta, layerId]);
   const palette = useMemo(() => (meta ? buildPalette(meta) : null), [meta]);
@@ -87,7 +111,9 @@ export function PaleSideTab({ route }: { route: string[] }) {
   const writeLink = useCallback(() => {
     const v = map.current?.view;
     if (!v) return;
-    const link = formatLink({ ...state.current, x: v.x, z: v.z, zoom: Math.log2(v.scale) });
+    const { three: tilted, ...rest } = state.current;
+    const tilt: [number, number] | null = tilted && v.yaw !== undefined && v.pitch !== undefined ? [deg(v.yaw), deg(v.pitch)] : null;
+    const link = formatLink({ ...rest, x: v.x, z: v.z, zoom: Math.log2(v.scale), tilt });
     if (link === lastLink.current) return;
     lastLink.current = link;
     history.replaceState(null, '', link);
@@ -107,20 +133,22 @@ export function PaleSideTab({ route }: { route: string[] }) {
     const [w, h] = m.size;
     const left = inset();
     const v = fitView(bounds, Math.max(120, w - left - 48), Math.max(120, h - 48), maxScale);
-    m.setView({ ...v, x: v.x - left / 2 / v.scale });
+    m.setView(m.shifted(v, left / 2));
   }, []);
 
   useEffect(() => {
-    if (!meta || !palette || !canvas.current) return;
+    if (!meta || !palette) return;
     let timer = 0;
-    const view = new MapView({
-      canvas: canvas.current,
+    const options = {
       meta,
       palette,
       base: BASE,
       onView(v: View) {
         clearTimeout(timer);
         timer = window.setTimeout(writeLink, 250);
+        // The flat view has no bearing or tilt to report, so the last ones are kept for the next time 3D is on.
+        lastView.current = { ...lastView.current, ...v };
+        if (needle.current) needle.current.style.transform = `rotate(${-deg(v.yaw ?? 0)}deg)`;
         const bar = scaleBar.current;
         if (bar) {
           // The longest round number of blocks (1, 2 or 5 times a power of ten) that fits in 140 px.
@@ -132,20 +160,36 @@ export function PaleSideTab({ route }: { route: string[] }) {
         }
       },
       onHover: setHover,
-      onPick: (x, z) => setPin([x, z]),
+      onPick: (x: number, z: number) => setPin([x, z]),
       onData: () => setDataTick((t) => t + 1),
-    });
+    };
+    let view: MapLike;
+    if (three) {
+      if (!host.current) return;
+      try {
+        view = new MapView3D({ ...options, host: host.current });
+      } catch {
+        host.current.replaceChildren();
+        setNoGl(true);
+        setThree(false);
+        return;
+      }
+    } else {
+      if (!canvas.current) return;
+      view = new MapView({ ...options, canvas: canvas.current });
+    }
     map.current = view;
     const start = meta.layers.find((l) => l.id === state.current.layer) ?? meta.layers[0];
     view.setLayer(start);
-    if (initial.x !== undefined && initial.z !== undefined && initial.zoom !== undefined) view.setView({ x: initial.x, z: initial.z, scale: 2 ** initial.zoom });
+    if (lastView.current) view.setView(lastView.current);
     else show(start.bounds, 1);
+    setHover(null);
     return () => {
       clearTimeout(timer);
       view.destroy();
       map.current = null;
     };
-  }, [meta, palette]);
+  }, [meta, palette, three]);
 
   // A link opened while the map is already showing (pasted into the address bar, or the back button).
   useEffect(() => {
@@ -155,7 +199,11 @@ export function PaleSideTab({ route }: { route: string[] }) {
     setMode(link.mode ?? 'map');
     setFind(link.find ?? null);
     setPin(link.pin ?? null);
-    if (link.x !== undefined && link.z !== undefined && link.zoom !== undefined) map.current.setView({ x: link.x, z: link.z, scale: 2 ** link.zoom });
+    setThree(!!link.tilt && !noGl);
+    const v = linkView(link);
+    if (!v) return;
+    map.current.setView(v);
+    lastView.current = { ...lastView.current, ...v };
   }, [route.join('/')]);
 
   useEffect(() => {
@@ -198,9 +246,9 @@ export function PaleSideTab({ route }: { route: string[] }) {
     m.setMarks(found?.key ?? null);
     m.setPin(pin);
     writeLink();
-  }, [meta, layer, mode, find, found, pin]);
+  }, [meta, layer, mode, find, found, pin, three]);
 
-  const pinned = useMemo(() => (pin && map.current ? map.current.sample(pin[0], pin[1]) : null), [pin, dataTick, layer]);
+  const pinned = useMemo(() => (pin && map.current ? map.current.sample(pin[0], pin[1]) : null), [pin, dataTick, layer, three]);
   const typed = useMemo(() => parseCoords(query), [query]);
   const matches = useMemo(() => suggest(all, query), [all, query]);
   const biomeList = useMemo(() => all.filter((e) => e.kind === 'biome'), [all]);
@@ -215,7 +263,12 @@ export function PaleSideTab({ route }: { route: string[] }) {
     const m = map.current;
     if (!m) return;
     const scale = Math.max(m.view.scale, 2);
-    m.setView({ x: x + 0.5 - inset() / 2 / scale, z: z + 0.5, scale });
+    m.setView(m.shifted({ ...m.view, x: x + 0.5, z: z + 0.5, scale }, inset() / 2));
+  };
+  /** Turns the 3D view by `yaw` degrees and tilts it by `pitch`. */
+  const turn = (yaw: number, pitch: number) => {
+    const m = map.current;
+    if (m) m.setView({ ...m.view, yaw: (m.view.yaw ?? 0) + rad(yaw), pitch: (m.view.pitch ?? 0) + rad(pitch) });
   };
   const copy = (what: string, text: string) => {
     navigator.clipboard?.writeText(text).then(
@@ -230,18 +283,52 @@ export function PaleSideTab({ route }: { route: string[] }) {
   if (failed) return <section class="card"><p>The map didn't load. Check your connection and reload the page.</p></section>;
   if (!meta || !layer || !palette) return <p class="note" aria-live="polite">Loading the map…</p>;
 
-  const layersShown = meta.layers.filter((l) => !l.sparse || l.id === layer.id);
+  const every = meta.layers.find((l) => l.id === EVERY_DEPTH);
+  if (layer !== every) lastStop.current = layer.id;
+  const stopLayer = meta.layers.find((l) => l.id === lastStop.current) ?? meta.layers[0];
+  const stops = heightStops(meta.layers, stopLayer.id);
+  const stopAt = nearestStop(stops, stopLayer);
   return (
     <div class="pm" ref={root}>
       <div class="pm-stage" ref={stage}>
-        <canvas ref={canvas} tabIndex={0} aria-label="Map of the Pale Side. Drag to move, scroll to zoom, arrow keys and plus or minus also work." />
-        <div class="pm-zoom">
+        {/* Keys, so that switching views never hands one of these elements to another: the views leave their own marks on them. */}
+        {three ? (
+          <div key="gl" class="pm-gl" ref={host} />
+        ) : (
+          <canvas key="flat" ref={canvas} tabIndex={0} aria-label="Map of the Pale Side. Drag to move, scroll to zoom, arrow keys and plus or minus also work." />
+        )}
+        <div key="zoom" class="pm-zoom">
+          <button
+            type="button"
+            class="wide"
+            aria-pressed={three}
+            disabled={noGl}
+            title={noGl ? "This browser can't draw the 3D view (it needs WebGL 2)" : three ? 'Back to the flat map' : 'See the map in 3D'}
+            onClick={() => setThree(!three)}
+          >
+            3D
+          </button>
           <button type="button" aria-label="Zoom in" title="Zoom in" onClick={() => map.current?.zoomAt(2)}>+</button>
           <button type="button" aria-label="Zoom out" title="Zoom out" onClick={() => map.current?.zoomAt(0.5)}>−</button>
           <button type="button" class="wide" onClick={() => show(layer.bounds, 1)}>Whole map</button>
         </div>
-        <div class="pm-scale" ref={scaleBar} aria-hidden="true"><span /></div>
-        <div class="pm-readout mono" aria-live="off">
+        {three && (
+          <div key="turn" class="pm-turn" role="group" aria-label="Turn and tilt">
+            <button type="button" aria-label="Turn left" title="Turn left (Q)" onClick={() => turn(-15, 0)}><Icon d={ICONS.left} /></button>
+            <button type="button" aria-label="Face north" title="Face north" onClick={() => map.current?.setView({ ...map.current.view, yaw: 0 })}>
+              <svg ref={needle} viewBox="0 0 20 20" width="22" height="22" aria-hidden="true">
+                <path d="M10 1.5l4 8.5H6z" fill="#e5484d" />
+                <path d="M10 18.5L6 10h8z" fill="currentColor" opacity="0.4" />
+              </svg>
+            </button>
+            <button type="button" aria-label="Turn right" title="Turn right (E)" onClick={() => turn(15, 0)}><Icon d={ICONS.right} /></button>
+            <button type="button" aria-label="Tilt towards the horizon" title="Tilt towards the horizon (Page Up)" onClick={() => turn(0, -10)}><Icon d={ICONS.flatter} /></button>
+            <button type="button" aria-label="Tilt towards straight down" title="Tilt towards straight down (Page Down)" onClick={() => turn(0, 10)}><Icon d={ICONS.steeper} /></button>
+          </div>
+        )}
+        {noGl && <p key="note" class="pm-note" role="status">The 3D view needs WebGL 2, which this browser isn't offering.</p>}
+        <div key="scale" class="pm-scale" ref={scaleBar} aria-hidden="true"><span /></div>
+        <div key="readout" class="pm-readout mono" aria-live="off">
           {hover?.sample ? (
             <>
               <b>X {hover.sample.x}</b> <b>Z {hover.sample.z}</b> <b>Y {hover.sample.y}</b>
@@ -251,6 +338,11 @@ export function PaleSideTab({ route }: { route: string[] }) {
           ) : hover ? (
             <>
               <b>X {hover.x}</b> <b>Z {hover.z}</b> <span>not explored</span>
+            </>
+          ) : three ? (
+            <>
+              <span class="pm-wide">Drag to move, right-drag or two fingers to turn, click to drop a pin.</span>
+              <span class="pm-narrow">Drag to move, twist to turn, tap to pin.</span>
             </>
           ) : (
             <span>Click or tap the map to drop a pin.</span>
@@ -367,14 +459,37 @@ export function PaleSideTab({ route }: { route: string[] }) {
         )}
 
         <div class="pm-controls">
-          <label class="field">
-            Layer
-            <select value={layer.id} onChange={(e) => setLayerId((e.target as HTMLSelectElement).value)}>
-              {layersShown.map((l) => (
-                <option key={l.id} value={l.id}>{layerLabel(l)}</option>
+          <div class="field pm-height">
+            <div class="pm-height-head">
+              <label for="pm-height">Height</label>
+              <output for="pm-height">{layerLabel(layer)}</output>
+            </div>
+            <input
+              id="pm-height"
+              type="range"
+              min={0}
+              max={stops.length - 1}
+              step={1}
+              list="pm-height-stops"
+              value={stopAt}
+              aria-valuetext={layerLabel(stops[stopAt])}
+              onInput={(e) => setLayerId(stops[Number((e.target as HTMLInputElement).value)].id)}
+            />
+            <datalist id="pm-height-stops">
+              {stops.map((l, i) => (
+                <option key={l.id} value={i} />
               ))}
-            </select>
-          </label>
+            </datalist>
+            <div class="pm-height-ends" aria-hidden="true">
+              <span>{stops[0].y ? `Y ${stops[0].y[1]}` : ''}</span>
+              <span>Surface</span>
+            </div>
+            {every && (
+              <button type="button" class="chip" aria-pressed={layer === every} onClick={() => setLayerId(layer === every ? stopLayer.id : every.id)}>
+                Every cave depth at once
+              </button>
+            )}
+          </div>
           <div class="field" role="group" aria-label="View">
             View
             <div class="chips">

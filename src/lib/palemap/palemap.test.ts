@@ -246,17 +246,28 @@ describe('search', () => {
 
 // ---------- links ----------
 describe('links', () => {
-  const state: LinkState = { x: -1380.4, z: 1792.6, zoom: 0.84, layer: 'c-2', mode: 'biome', find: 'biome:lumaevents:wyck/crystal_cave', pin: [-100, 64] };
+  const state: LinkState = { x: -1380.4, z: 1792.6, zoom: 0.84, layer: 'c-2', mode: 'biome', find: 'biome:lumaevents:wyck/crystal_cave', pin: [-100, 64], tilt: null };
   /** What the router hands the tab: the hash split on "/" and decoded. */
   const route = (link: string) => link.slice(2).split('/').map(decodeURIComponent).slice(1);
 
   it('round-trips a full state', () => {
     const link = formatLink(state);
     expect(link).toBe('#/paleside/@-1380,1793,0.8/layer=c-2/view=biome/find=biome:lumaevents:wyck%2Fcrystal_cave/pin=-100,64');
-    expect(parseLink(route(link))).toEqual({ ...state, x: -1380, z: 1793, zoom: 0.8 });
+    const { tilt: _flat, ...flat } = state;
+    expect(parseLink(route(link))).toEqual({ ...flat, x: -1380, z: 1793, zoom: 0.8 });
+  });
+  it('carries the bearing and tilt of a 3D view', () => {
+    const link = formatLink({ ...state, find: null, pin: null, tilt: [404.6, 54.5] });
+    expect(link).toBe('#/paleside/@-1380,1793,0.8/layer=c-2/view=biome/3d=45,55');
+    expect(parseLink(route(link)).tilt).toEqual([45, 55]);
+  });
+  it('keeps a 3D view within what the camera can do', () => {
+    expect(parseLink(['3d=-90,5']).tilt).toEqual([270, 30]);
+    expect(parseLink(['3d=720,120']).tilt).toEqual([0, 90]);
+    expect(parseLink(['3d=north']).tilt).toBeUndefined();
   });
   it('leaves defaults out', () => {
-    expect(formatLink({ x: 0, z: 0, zoom: -3, layer: 'surface', mode: 'map', find: null, pin: null })).toBe('#/paleside/@0,0,-3');
+    expect(formatLink({ x: 0, z: 0, zoom: -3, layer: 'surface', mode: 'map', find: null, pin: null, tilt: null })).toBe('#/paleside/@0,0,-3');
     expect(parseLink([])).toEqual({});
   });
   it('ignores parts it cannot read', () => {

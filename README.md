@@ -165,6 +165,12 @@ nothing. Once a folder is ingested it is no longer needed. Commit `public/palesi
   else rather than guess. Cave layers are whatever the players' cave mode happened to record.
 - The formats are described at the top of `scripts/lib/palemap-format.mjs`; the viewer is `src/tabs/PaleSideTab.tsx`
   and `src/lib/palemap/`.
+- **Height and 3D.** The height slider steps from the deepest cave layer up to the surface (cave layers with almost
+  nothing mapped get a stop only when a link points at them). The 3D button draws the same tiles as pillars at their
+  real height with WebGL 2 (`view3d.ts`, camera maths in `camera3d.ts`); it needs no extra data and no library.
+  Each column has one height, so 3D shows the top surface of a layer, not overhangs or what is under them. `DETAIL`
+  at the top of `view3d.ts` trades sharpness for speed; the view drops detail by itself while it is being moved on a
+  device that cannot keep up.
 
 ## Suggestions
 

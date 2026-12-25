@@ -2,12 +2,32 @@
 // Positions are in blocks (x east, z south); `scale` is CSS pixels per block.
 import { paintTile, type Palette, type Style } from './paint';
 import { unpackCell, type IndexKey } from './search';
-import { TILE, decodeTile, inflate, type LayerMeta, type MapMeta, type Tile } from './tile';
+import { TILE, fetchTile, type LayerMeta, type MapMeta, type Tile } from './tile';
 
 export interface View {
   x: number;
   z: number;
   scale: number;
+  /** 3D view only: compass bearing of the view and how far it points below the horizon, in radians. */
+  yaw?: number;
+  pitch?: number;
+}
+
+/** What the page needs from a map view, flat or 3D. */
+export interface MapLike {
+  readonly view: View;
+  /** Size of the canvas in CSS pixels. */
+  readonly size: [number, number];
+  setLayer(layer: LayerMeta): void;
+  setStyle(style: Style, key: string): void;
+  setMarks(key: IndexKey | null): void;
+  setPin(pin: [number, number] | null): void;
+  setView(view: View): void;
+  /** `view` moved so that what was at the centre of the canvas sits `px` CSS pixels to the right of it. */
+  shifted(view: View, px: number): View;
+  zoomAt(factor: number, px?: number, py?: number): void;
+  sample(x: number, z: number): Sample | null;
+  destroy(): void;
 }
 
 /** What is known about one column, read from whichever tile is on screen. */
@@ -52,6 +72,31 @@ export function fitView(bounds: [number, number, number, number], width: number,
   return { x: bounds[0] + w / 2, z: bounds[1] + h / 2, scale };
 }
 
+/** The pin: a ringed crosshair at a canvas position (device pixels). */
+export function drawPinMark(ctx: CanvasRenderingContext2D, x: number, y: number, dpr: number) {
+  const r = 9 * dpr;
+  ctx.save();
+  ctx.lineWidth = 3 * dpr;
+  ctx.strokeStyle = '#16121f';
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.lineWidth = 2 * dpr;
+  ctx.strokeStyle = '#ffffff';
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.moveTo(x - r * 1.6, y);
+  ctx.lineTo(x - r * 0.4, y);
+  ctx.moveTo(x + r * 0.4, y);
+  ctx.lineTo(x + r * 1.6, y);
+  ctx.moveTo(x, y - r * 1.6);
+  ctx.lineTo(x, y - r * 0.4);
+  ctx.moveTo(x, y + r * 0.4);
+  ctx.lineTo(x, y + r * 1.6);
+  ctx.stroke();
+  ctx.restore();
+}
+
 interface Entry {
   level: number;
   x: number;
@@ -80,7 +125,7 @@ export interface MapViewOptions {
   onData(): void;
 }
 
-export class MapView {
+export class MapView implements MapLike {
   view: View = { x: 0, z: 0, scale: 1 };
   private ctx: CanvasRenderingContext2D;
   private layer: LayerMeta;
@@ -177,6 +222,10 @@ export class MapView {
     this.o.onView(this.view);
   }
 
+  shifted(view: View, px: number): View {
+    return { ...view, x: view.x - px / view.scale };
+  }
+
   /** Zooms by `factor`, keeping the block under the CSS-pixel point (px, py) where it is. */
   zoomAt(factor: number, px = this.width / 2, py = this.height / 2) {
     const before = this.toBlock(px, py);
@@ -232,14 +281,9 @@ export class MapView {
   private load(entry: Entry, key: string) {
     entry.state = 'loading';
     this.loading++;
-    fetch(`${this.o.base}t/${key}.bin`)
-      .then((r) => {
-        if (!r.ok) throw new Error(String(r.status));
-        return r.arrayBuffer();
-      })
-      .then(inflate)
-      .then((raw) => {
-        entry.tile = decodeTile(raw);
+    fetchTile(`${this.o.base}t/${key}.bin`)
+      .then((tile) => {
+        entry.tile = tile;
         entry.state = 'ready';
       })
       .catch(() => {
@@ -311,7 +355,7 @@ export class MapView {
     }
 
     this.drawMarks(left, top, scale, W, H);
-    if (this.pin) this.drawPin(sx(this.pin[0] + 0.5), sy(this.pin[1] + 0.5));
+    if (this.pin) drawPinMark(ctx, sx(this.pin[0] + 0.5), sy(this.pin[1] + 0.5), this.dpr);
     this.evict(frame, (x1 - x0 + 1) * (z1 - z0 + 1));
     if (unfinished) this.invalidate();
   }
@@ -359,31 +403,6 @@ export class MapView {
         ctx.fillRect(Math.round(x), Math.round(y), Math.ceil(dot), Math.ceil(dot));
       }
     }
-    ctx.restore();
-  }
-
-  private drawPin(x: number, y: number) {
-    const { ctx } = this;
-    const r = 9 * this.dpr;
-    ctx.save();
-    ctx.lineWidth = 3 * this.dpr;
-    ctx.strokeStyle = '#16121f';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.lineWidth = 2 * this.dpr;
-    ctx.strokeStyle = '#ffffff';
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, Math.PI * 2);
-    ctx.moveTo(x - r * 1.6, y);
-    ctx.lineTo(x - r * 0.4, y);
-    ctx.moveTo(x + r * 0.4, y);
-    ctx.lineTo(x + r * 1.6, y);
-    ctx.moveTo(x, y - r * 1.6);
-    ctx.lineTo(x, y - r * 0.4);
-    ctx.moveTo(x, y + r * 0.4);
-    ctx.lineTo(x, y + r * 1.6);
-    ctx.stroke();
     ctx.restore();
   }
 

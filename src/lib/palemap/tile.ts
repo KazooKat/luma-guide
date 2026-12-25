@@ -70,6 +70,13 @@ export async function inflate(data: ArrayBuffer | Uint8Array<ArrayBuffer>): Prom
   return new Uint8Array(await new Response(stream).arrayBuffer());
 }
 
+/** Downloads and decodes one map tile. */
+export async function fetchTile(url: string): Promise<Tile> {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`${response.status} for ${url}`);
+  return decodeTile(await inflate(await response.arrayBuffer()));
+}
+
 export function decodeTile(raw: Uint8Array): Tile {
   if (raw.length !== 8 + PLANES * AREA + (TILE * 2 + 1) * 2 || String.fromCharCode(raw[0], raw[1], raw[2], raw[3]) !== 'PSM2' || raw[6] !== PLANES) {
     throw new Error('not a Pale Side map tile');
