@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'preact/hooks';
-import { EVERY_DEPTH, heightStops, layerLabel, nearestStop } from '../lib/palemap/layers';
-import { formatLink, parseLink, type LinkState } from '../lib/palemap/link';
+import { EVERY_DEPTH, firstLayer, heightStops, layerLabel, nearestStop, topLabel } from '../lib/palemap/layers';
+import { DIMS, formatLink, parseLink, type Dim, type LinkState } from '../lib/palemap/link';
 import { buildPalette, css, type Mode, type Style } from '../lib/palemap/paint';
 import { biomeName, blockName, decodeIndex, entries, findKey, parseCoords, places, suggest, type Entry, type SearchIndex } from '../lib/palemap/search';
 import { inflate, type MapMeta } from '../lib/palemap/tile';
 import { MapView, fitView, type MapLike, type Sample, type View } from '../lib/palemap/view';
 import { MapView3D } from '../lib/palemap/view3d';
 
-const BASE = `${import.meta.env.BASE_URL}paleside/`;
+/** Where a dimension's map is published: the overworld's at the top, the others in a folder each. */
+const baseOf = (dim: Dim) => `${import.meta.env.BASE_URL}paleside/${dim === 'overworld' ? '' : `${dim}/`}`;
 const MODES: { id: Mode; label: string }[] = [
   { id: 'map', label: 'Map' },
   { id: 'biome', label: 'Biomes' },
@@ -52,11 +53,18 @@ function describe(meta: MapMeta, s: Sample): string {
   return `${blockName(meta.blocks[s.overlay])} over ${block}, ${depth}`;
 }
 
+/** Each dimension is a map of its own, so switching starts the page afresh (hence the key). */
 export function PaleSideTab({ route }: { route: string[] }) {
+  const dim = parseLink(route).dim ?? 'overworld';
+  return <DimensionMap key={dim} dim={dim} route={route} />;
+}
+
+function DimensionMap({ dim, route }: { dim: Dim; route: string[] }) {
+  const BASE = baseOf(dim);
   const initial = useRef(parseLink(route)).current;
   const [meta, setMeta] = useState<MapMeta | null>(null);
   const [failed, setFailed] = useState(false);
-  const [layerId, setLayerId] = useState(initial.layer ?? 'surface');
+  const [layerId, setLayerId] = useState<string | null>(initial.layer ?? null);
   const [mode, setMode] = useState<Mode>(initial.mode ?? 'map');
   const [find, setFind] = useState<string | null>(initial.find ?? null);
   const [pin, setPin] = useState<[number, number] | null>(initial.pin ?? null);
@@ -82,10 +90,9 @@ export function PaleSideTab({ route }: { route: string[] }) {
   const map = useRef<MapLike | null>(null);
   const indexes = useRef(new Map<string, Promise<SearchIndex>>());
   const lastLink = useRef('');
-  const state = useRef({ layer: layerId, mode, find, pin, three });
-  state.current = { layer: layerId, mode, find, pin, three };
-
-  const layer = useMemo(() => meta?.layers.find((l) => l.id === layerId) ?? meta?.layers[0] ?? null, [meta, layerId]);
+  const layer = useMemo(() => meta?.layers.find((l) => l.id === layerId) ?? (meta && firstLayer(meta.layers, dim)), [meta, layerId]);
+  const state = useRef({ dim, layer: '', mode, find, pin, three });
+  state.current = { dim, layer: layer?.id ?? 'surface', mode, find, pin, three };
   const palette = useMemo(() => (meta ? buildPalette(meta) : null), [meta]);
 
   useEffect(() => {
@@ -182,7 +189,11 @@ export function PaleSideTab({ route }: { route: string[] }) {
     const start = meta.layers.find((l) => l.id === state.current.layer) ?? meta.layers[0];
     view.setLayer(start);
     if (lastView.current) view.setView(lastView.current);
-    else show(start.bounds, 1);
+    else {
+      // A link can give a bearing and tilt without a place, as switching dimensions in 3D does.
+      if (initial.tilt) view.setView({ ...view.view, yaw: rad(initial.tilt[0]), pitch: rad(initial.tilt[1]) });
+      show(start.bounds, 1);
+    }
     setHover(null);
     return () => {
       clearTimeout(timer);
@@ -195,7 +206,7 @@ export function PaleSideTab({ route }: { route: string[] }) {
   useEffect(() => {
     if (!map.current || location.hash === lastLink.current) return;
     const link = parseLink(route);
-    setLayerId(link.layer ?? 'surface');
+    setLayerId(link.layer ?? null);
     setMode(link.mode ?? 'map');
     setFind(link.find ?? null);
     setPin(link.pin ?? null);
@@ -269,6 +280,16 @@ export function PaleSideTab({ route }: { route: string[] }) {
   const turn = (yaw: number, pitch: number) => {
     const m = map.current;
     if (m) m.setView({ ...m.view, yaw: (m.view.yaw ?? 0) + rad(yaw), pitch: (m.view.pitch ?? 0) + rad(pitch) });
+  };
+  /** Opens another dimension, keeping the colouring and 3D; places, pins and layers mean nothing there. */
+  const openDim = (to: Dim) => {
+    const v = map.current?.view;
+    const parts = [
+      ...(to === 'overworld' ? [] : [`dim=${to}`]),
+      ...(mode === 'map' ? [] : [`view=${mode}`]),
+      ...(three && v?.yaw !== undefined && v.pitch !== undefined ? [`3d=${Math.round(deg(v.yaw))},${Math.round(deg(v.pitch))}`] : []),
+    ];
+    location.hash = `#/${['paleside', ...parts].join('/')}`;
   };
   const copy = (what: string, text: string) => {
     navigator.clipboard?.writeText(text).then(
@@ -353,6 +374,11 @@ export function PaleSideTab({ route }: { route: string[] }) {
       <aside class="pm-panel" ref={panel} aria-label="Map tools">
         <header>
           <h1>The Pale Side</h1>
+          <div class="chips" role="group" aria-label="Dimension">
+            {DIMS.map((d) => (
+              <button key={d.id} type="button" class="chip" aria-pressed={d.id === dim} onClick={() => d.id !== dim && openDim(d.id)}>{d.label}</button>
+            ))}
+          </div>
           <p class="small muted">
             {num(layer.chunks)} chunks explored, mapped {dateRange(meta.mapped)}.
           </p>
@@ -422,7 +448,7 @@ export function PaleSideTab({ route }: { route: string[] }) {
                 {spots.length > PLACES_SHOWN && <p class="small muted">And {num(spots.length - PLACES_SHOWN)} smaller places.</p>}
               </>
             ) : (
-              <p class="small muted">{index ? `None on this layer (${layerLabel(layer)}).` : 'Loading the search list…'}</p>
+              <p class="small muted">{index ? `None on this layer (${layerLabel(layer, dim)}).` : 'Loading the search list…'}</p>
             )}
           </section>
         )}
@@ -462,7 +488,7 @@ export function PaleSideTab({ route }: { route: string[] }) {
           <div class="field pm-height">
             <div class="pm-height-head">
               <label for="pm-height">Height</label>
-              <output for="pm-height">{layerLabel(layer)}</output>
+              <output for="pm-height">{layerLabel(layer, dim)}</output>
             </div>
             <input
               id="pm-height"
@@ -472,7 +498,7 @@ export function PaleSideTab({ route }: { route: string[] }) {
               step={1}
               list="pm-height-stops"
               value={stopAt}
-              aria-valuetext={layerLabel(stops[stopAt])}
+              aria-valuetext={layerLabel(stops[stopAt], dim)}
               onInput={(e) => setLayerId(stops[Number((e.target as HTMLInputElement).value)].id)}
             />
             <datalist id="pm-height-stops">
@@ -482,7 +508,7 @@ export function PaleSideTab({ route }: { route: string[] }) {
             </datalist>
             <div class="pm-height-ends" aria-hidden="true">
               <span>{stops[0].y ? `Y ${stops[0].y[1]}` : ''}</span>
-              <span>Surface</span>
+              <span>{topLabel(dim)}</span>
             </div>
             {every && (
               <button type="button" class="chip" aria-pressed={layer === every} onClick={() => setLayerId(layer === every ? stopLayer.id : every.id)}>

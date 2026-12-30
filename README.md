@@ -139,8 +139,10 @@ the contributing players have walked past. To add more:
 ```sh
 # Copy the dimension's folder out of the game instance, e.g.
 #   <instance>/minecraft/xaero/world-map/Multiplayer_play.lumamc.net/lumaevents$pale_side_overworld/mw$default
+# (the Nether and the End are pale_side_nether and pale_side_end)
 # to anywhere (folders named mw$default* in the repository root are git-ignored), then:
 npm run palemap -- 'path/to/mw$default'        # quote it: the name contains a $
+npm run palemap -- --dim nether 'path/to/nether/mw$default'   # or --dim end; no --dim is the overworld
 npm run palemap -- folderA folderB --dry       # --dry reads and reports without writing anything
 ```
 
@@ -150,6 +152,11 @@ commit holds only the tiles that changed. A chunk is replaced only by a copy sav
 each chunk is kept in `data/palemap/chunks/`), so folders can be ingested in any order and re-ingesting one changes
 nothing. Once a folder is ingested it is no longer needed. Commit `public/paleside/` and `data/palemap/` together.
 
+- **Dimensions.** Each is a map of its own, published in `public/paleside/` (overworld), `public/paleside/nether/`
+  and `public/paleside/end/`, with its ingest state in the matching folder of `data/palemap/`. The panel switches
+  between them; links carry `dim=nether` or `dim=end`. The Nether opens on its fullest cave layer, because its
+  "surface" is only the bedrock roof. Ingest the overworld first: the others borrow its block colours for blocks
+  they have no texture sample of.
 - `npm run palemap` with no folder rebuilds levels, indexes and colours from what is published (after changing the
   script). `--reset` throws the published map away and starts from the folders given.
 - **Colours** are the ones the game drew: where a folder includes Xaero's texture cache (`cache_<n>/`), the script

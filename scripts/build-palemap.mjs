@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // Ingests Xaero's World Map data into the Pale Side map (public/paleside/).
 //
-//   npm run palemap -- [<folder>]... [--reset] [--dry] [--out <folder>] [--state <folder>]
+//   npm run palemap -- [<folder>]... [--dim nether|end] [--reset] [--dry] [--out <folder>] [--state <folder>]
 //
 // Each <folder> is one `mw$default`-style folder copied out of
 // `<instance>/xaero/world-map/Multiplayer_play.lumamc.net/lumaevents$pale_side_overworld/`: `<rx>_<rz>.zip` regions
+// (or `...pale_side_nether/`, `...pale_side_end/` with --dim, each a map of its own in public/paleside/<dim>/)
 // for the surface, `caves/<n>/` for cave layers, and optionally `cache_<n>/` with the textures the client drew.
 //
 // The map already published is the starting point: its level-0 tiles are read back, the new folders are merged in
@@ -24,21 +25,33 @@ import { resolveColours } from './lib/palemap-colours.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const DATA = join(ROOT, 'data', 'palemap');
+const DIMS = ['overworld', 'nether', 'end'];
 const args = process.argv.slice(2);
 const sources = [];
-let out = join(ROOT, 'public', 'paleside');
-let state = DATA; // capture times and colour samples; only moved for trial runs into another --out
+let dim = 'overworld';
+let out = null;
+let state = null; // capture times and colour samples; only moved for trial runs into another --out
 let dry = false;
 let reset = false;
 for (let i = 0; i < args.length; i++) {
   if (args[i] === '--out') out = resolve(args[++i]);
   else if (args[i] === '--state') state = resolve(args[++i]);
+  else if (args[i] === '--dim') dim = args[++i];
   else if (args[i] === '--dry') dry = true;
   else if (args[i] === '--reset') reset = true;
   else if (args[i].startsWith('--')) throw new Error(`unknown option ${args[i]}`);
   else sources.push(resolve(args[i]));
 }
 for (const s of sources) if (!existsSync(s) || !statSync(s).isDirectory()) throw new Error(`not a folder: ${s}`);
+if (!DIMS.includes(dim)) throw new Error(`unknown dimension ${dim}: use one of ${DIMS.join(', ')}`);
+// The overworld was the only map at first and keeps the top folder; the others sit inside it.
+const subfolder = dim === 'overworld' ? '' : dim;
+out ??= join(ROOT, 'public', 'paleside', subfolder);
+state ??= join(DATA, subfolder);
+for (const s of sources) {
+  const found = /pale_side_(overworld|nether|end)$/.exec(dirname(s))?.[1];
+  if (found && found !== dim) throw new Error(`${s} holds the ${found}, not the ${dim}: pass --dim ${found}`);
+}
 
 /**
  * Relief shading, after what Xaero's World Map draws (measured from its texture cache): a column is compared with
@@ -396,11 +409,22 @@ for (const layer of layerOrder) {
 let vanilla = {};
 const vanillaFile = join(DATA, 'vanilla-colours.json');
 if (existsSync(vanillaFile)) vanilla = JSON.parse(readFileSync(vanillaFile, 'utf8'));
+// Cave textures cannot be sampled (see above) and the Nether is all cave, so blocks this dimension has no sample of
+// take the colour the game drew them in in the overworld.
+const elsewhere = new Map();
+const overworldSamples = join(DATA, 'colour-samples.json');
+if (dim !== 'overworld' && existsSync(overworldSamples)) {
+  for (const [block, , hist] of JSON.parse(readFileSync(overworldSamples, 'utf8')).base) {
+    if (!elsewhere.has(block)) elsewhere.set(block, new Map());
+    const all = elsewhere.get(block);
+    for (const [rgb, n] of hist) all.set(rgb, (all.get(rgb) || 0) + n);
+  }
+}
 // Only the most common colours of each tally are kept between runs. Trim before resolving, so the colours come from
 // exactly what is saved and a later rebuild from the saved tallies gives the same table.
 const keep = (hist) => [...hist].sort((a, b) => b[1] - a[1] || a[0] - b[0]).slice(0, KEPT_COLOURS);
 for (const tallies of [baseSamples, waterSamples, overlaySamples]) for (const [k, hist] of tallies) tallies.set(k, new Map(keep(hist)));
-const colours = resolveColours({ blocks, biomes, baseSamples, waterSamples, overlaySamples, pairColumns, vanilla, waterDepths: WATER_DEPTHS, pairKey });
+const colours = resolveColours({ blocks, biomes, baseSamples, waterSamples, overlaySamples, pairColumns, elsewhere, vanilla, waterDepths: WATER_DEPTHS, pairKey });
 const share = Object.entries(colours.report.methods).map(([k, v]) => `${k} ${((100 * v) / colours.report.total).toFixed(2)}%`);
 console.log(`colours: ${sampled} new texture samples; columns coloured by ${share.join(', ')}`);
 if (colours.report.unknown.length) console.log(`  no colour source for: ${colours.report.unknown.map((u) => `${u.id} (${u.columns})`).join(', ')}`);

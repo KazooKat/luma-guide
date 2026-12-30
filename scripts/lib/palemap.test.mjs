@@ -252,6 +252,14 @@ describe('colour table', () => {
     expect(table.block[1]).toBe('919191');
     expect(table.byBiome[1]).toBeUndefined();
   });
+  it('takes a colour drawn in another dimension over a plain texture, but never over a sample or for a tinted block', () => {
+    const elsewhere = new Map([['minecraft:chest', hist([0x996644, 9])], ['minecraft:stone', hist([0x010203, 99])], ['minecraft:short_grass', hist([0x010203, 99])]]);
+    const { table, report } = resolve({ elsewhere });
+    expect(table.block[4]).toBe('996644');
+    expect(report.methods['drawn in another dimension']).toBe(100);
+    expect(table.block[1]).toBe('919191');
+    expect(table.block[3]).toBe('3d3a41');
+  });
   it('gives tinted blocks a colour per biome', () => {
     const { table } = resolve();
     const colourIn = (block, biome) => table.byBiome[block]?.[biome] ?? table.block[block];

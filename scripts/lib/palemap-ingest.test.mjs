@@ -163,6 +163,17 @@ describe('ingesting Xaero folders', SLOW, () => {
   });
 });
 
+describe('the other dimensions', SLOW, () => {
+  it('refuses a folder that belongs to another dimension than the one being built', () => {
+    const nether = folder(join('lumaevents$pale_side_nether', 'mw$default'), { '0_0': [[{ cx: 0, cz: 0, block: 'minecraft:netherrack', height: 40 }], DAY1] });
+    const run = (...args) => execFileSync(process.execPath, [SCRIPT, '--out', join(root, 'dim-out'), '--state', join(root, 'dim-state'), nether, ...args], { encoding: 'utf8', stdio: 'pipe' });
+    expect(() => run()).toThrow(/holds the nether, not the overworld/);
+    expect(existsSync(join(root, 'dim-out'))).toBe(false);
+    expect(() => run('--dim', 'aether')).toThrow(/unknown dimension/);
+    expect(run('--dim', 'nether')).toMatch(/surface: 1 chunks/);
+  });
+});
+
 describe('colours from the game\'s own textures', SLOW, () => {
   const run = (...args) => execFileSync(process.execPath, [SCRIPT, '--out', join(root, 'tex-out'), '--state', join(root, 'tex-state'), ...args], { encoding: 'utf8' });
   const table = () => JSON.parse(readFileSync(join(root, 'tex-out', 'meta.json'), 'utf8'));

@@ -48,9 +48,10 @@ export const hex = (rgb) => rgb.toString(16).padStart(6, '0');
  * @param o.waterSamples Map<biome * 16 + depth, Map<rgb, count>> (depth 1..waterDepths)
  * @param o.overlaySamples Map<block, Map<rgb, count>> for non-water overlays (ice, ...)
  * @param o.pairColumns Map<pairKey(block, biome), columns in the finished map>
+ * @param o.elsewhere Map<block id, Map<rgb, count>> samples from another dimension, for untinted blocks not sampled in this one
  * @param o.vanilla { id: "rrggbb" } fallback for blocks that were never sampled
  */
-export function resolveColours({ blocks, biomes, baseSamples, waterSamples, overlaySamples, pairColumns, vanilla = {}, waterDepths, pairKey }) {
+export function resolveColours({ blocks, biomes, baseSamples, waterSamples, overlaySamples, pairColumns, elsewhere = new Map(), vanilla = {}, waterDepths, pairKey }) {
   const report = { methods: {}, total: 0, unknown: [], guessedTinted: [] };
   const used = (method, columns) => {
     report.methods[method] = (report.methods[method] || 0) + columns;
@@ -85,6 +86,8 @@ export function resolveColours({ blocks, biomes, baseSamples, waterSamples, over
     return null;
   });
 
+  const other = blocks.map((id, b) => (b && !tintClass[b] && !overall[b] && elsewhere.has(id) ? mode(elsewhere.get(id)) : null));
+
   /** The colour of a tinted block in a biome it was never sampled in, borrowed through a reference block. */
   const borrowed = (b, biome) => {
     const cls = tintClass[b];
@@ -107,8 +110,9 @@ export function resolveColours({ blocks, biomes, baseSamples, waterSamples, over
   // Xaero's colours run brighter than a plain texture average; lift the fallback table by the typical ratio.
   const ratios = [];
   for (let b = 1; b < blocks.length; b++) {
-    if (tintClass[b] || !overall[b] || overall[b].n < 100 || !vanilla[blocks[b]]) continue;
-    const drawn = channels(overall[b].rgb).reduce((a, v) => a + v, 0);
+    const seen = overall[b] ?? other[b];
+    if (tintClass[b] || !seen || seen.n < 100 || !vanilla[blocks[b]]) continue;
+    const drawn = channels(seen.rgb).reduce((a, v) => a + v, 0);
     const plain = channels(parseInt(vanilla[blocks[b]], 16)).reduce((a, v) => a + v, 0);
     if (plain > 60) ratios.push(drawn / plain);
   }
@@ -124,7 +128,7 @@ export function resolveColours({ blocks, biomes, baseSamples, waterSamples, over
   const byBiome = {};
   for (let b = 1; b < blocks.length; b++) {
     const id = blocks[b];
-    const fallback = overall[b] ? { rgb: overall[b].rgb, method: 'block' } : vanilla[id] ? { rgb: fromVanilla(id), method: 'vanilla texture' } : null;
+    const fallback = overall[b] ? { rgb: overall[b].rgb, method: 'block' } : other[b] ? { rgb: other[b].rgb, method: 'drawn in another dimension' } : vanilla[id] ? { rgb: fromVanilla(id), method: 'vanilla texture' } : null;
     let columns = 0;
     const perBiome = new Map();
     for (let biome = 0; biome < biomes.length; biome++) {

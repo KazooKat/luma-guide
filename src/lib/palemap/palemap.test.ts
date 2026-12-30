@@ -246,14 +246,14 @@ describe('search', () => {
 
 // ---------- links ----------
 describe('links', () => {
-  const state: LinkState = { x: -1380.4, z: 1792.6, zoom: 0.84, layer: 'c-2', mode: 'biome', find: 'biome:lumaevents:wyck/crystal_cave', pin: [-100, 64], tilt: null };
+  const state: LinkState = { dim: 'overworld', x: -1380.4, z: 1792.6, zoom: 0.84, layer: 'c-2', mode: 'biome', find: 'biome:lumaevents:wyck/crystal_cave', pin: [-100, 64], tilt: null };
   /** What the router hands the tab: the hash split on "/" and decoded. */
   const route = (link: string) => link.slice(2).split('/').map(decodeURIComponent).slice(1);
 
   it('round-trips a full state', () => {
     const link = formatLink(state);
     expect(link).toBe('#/paleside/@-1380,1793,0.8/layer=c-2/view=biome/find=biome:lumaevents:wyck%2Fcrystal_cave/pin=-100,64');
-    const { tilt: _flat, ...flat } = state;
+    const { tilt: _flat, dim: _overworld, ...flat } = state;
     expect(parseLink(route(link))).toEqual({ ...flat, x: -1380, z: 1793, zoom: 0.8 });
   });
   it('carries the bearing and tilt of a 3D view', () => {
@@ -267,8 +267,18 @@ describe('links', () => {
     expect(parseLink(['3d=north']).tilt).toBeUndefined();
   });
   it('leaves defaults out', () => {
-    expect(formatLink({ x: 0, z: 0, zoom: -3, layer: 'surface', mode: 'map', find: null, pin: null, tilt: null })).toBe('#/paleside/@0,0,-3');
+    expect(formatLink({ dim: 'overworld', x: 0, z: 0, zoom: -3, layer: 'surface', mode: 'map', find: null, pin: null, tilt: null })).toBe('#/paleside/@0,0,-3');
     expect(parseLink([])).toEqual({});
+  });
+  it('names the dimension, except for the overworld, so links from before there were three still work', () => {
+    const at = { ...state, layer: 'surface', mode: 'map' as const, find: null, pin: null };
+    expect(formatLink({ ...at, dim: 'end' })).toBe('#/paleside/dim=end/@-1380,1793,0.8');
+    expect(parseLink(['dim=nether', '@1,2,0'])).toEqual({ dim: 'nether', x: 1, z: 2, zoom: 0 });
+    expect(parseLink(['dim=aether'])).toEqual({});
+  });
+  it('always names the layer in the Nether, where the roof is not the layer shown first', () => {
+    const at = { ...state, dim: 'nether' as const, mode: 'map' as const, find: null, pin: null };
+    expect(formatLink({ ...at, layer: 'surface' })).toBe('#/paleside/dim=nether/@-1380,1793,0.8/layer=surface');
   });
   it('ignores parts it cannot read', () => {
     expect(parseLink(['@1,2', 'view=xray', 'find=stone', 'pin=a,b', 'nonsense', 'layer=c4'])).toEqual({ layer: 'c4' });

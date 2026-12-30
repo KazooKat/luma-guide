@@ -1,11 +1,20 @@
 // The map's layers, as the height slider steps through them.
+import type { Dim } from './link';
 import type { LayerMeta } from './tile';
 
 /** The layer that shows every cave depth at once: it has no height, so it is not a stop on the slider. */
 export const EVERY_DEPTH = 'cfull';
 
-export function layerLabel(layer: LayerMeta): string {
-  if (layer.id === 'surface') return 'Surface';
+/** The layer a map opens on. Seen from above the Nether is only its bedrock roof, so there it is the fullest cave layer. */
+export function firstLayer(layers: LayerMeta[], dim: Dim): LayerMeta {
+  const caves = dim === 'nether' ? layers.filter((l) => l.y) : [];
+  return caves.length ? caves.reduce((a, b) => (b.columns > a.columns ? b : a)) : layers[0];
+}
+
+export const topLabel = (dim: Dim) => (dim === 'nether' ? 'Bedrock roof' : 'Surface');
+
+export function layerLabel(layer: LayerMeta, dim: Dim = 'overworld'): string {
+  if (layer.id === 'surface') return topLabel(dim);
   if (!layer.y) return 'Caves, every depth';
   // Xaero scans a cave layer downwards from the top of its 16-block band, so that is the highest block it can hold.
   return `Caves, Y ${layer.y[1]} and below`;

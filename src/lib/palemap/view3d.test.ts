@@ -3,7 +3,7 @@ import {
   MAX_PITCH, MIN_PITCH, atHeight, basis, boxVisible, eyeDistance, frustumPlanes, pickColumn, project, rayThrough, selectPatches, viewProjection,
   type Camera, type PatchChoice, type TileRef, type Vec3,
 } from './camera3d';
-import { EVERY_DEPTH, heightStops, layerLabel, nearestStop } from './layers';
+import { EVERY_DEPTH, firstLayer, heightStops, layerLabel, nearestStop } from './layers';
 import type { LayerMeta } from './tile';
 
 const cam = (over: Partial<Camera> = {}): Camera => ({ x: 1000, y: 70, z: -2000, scale: 2, yaw: 0, pitch: Math.PI / 3, width: 800, height: 600, ...over });
@@ -170,6 +170,21 @@ describe('the height slider', () => {
     expect(nearestStop(stops, layers[5])).toBe(3); // no height: the top
   });
   it('says how high a layer reaches', () => {
-    expect(layers.map(layerLabel)).toEqual(['Surface', 'Caves, Y 79 and below', 'Caves, Y 175 and below', 'Caves, Y -1 and below', 'Caves, Y 15 and below', 'Caves, every depth']);
+    expect(layers.map((l) => layerLabel(l))).toEqual(['Surface', 'Caves, Y 79 and below', 'Caves, Y 175 and below', 'Caves, Y -1 and below', 'Caves, Y 15 and below', 'Caves, every depth']);
+  });
+});
+
+describe('the Nether', () => {
+  const layer = (id: string, columns: number) => ({ id, y: id === 'surface' ? null : [48, 63], columns, chunks: 100, bounds: [0, 0, 1, 1], heights: [0, 1], levels: [[]] }) as LayerMeta;
+  const layers = [layer('surface', 900), layer('c4', 500), layer('c3', 700)];
+  it('opens on the fullest cave layer instead of its bedrock roof', () => {
+    expect(firstLayer(layers, 'nether').id).toBe('c3');
+    expect(firstLayer(layers, 'overworld').id).toBe('surface');
+    expect(firstLayer(layers, 'end').id).toBe('surface');
+    expect(firstLayer([layers[0]], 'nether').id).toBe('surface');
+  });
+  it('calls the top layer what it is', () => {
+    expect(layerLabel(layers[0], 'nether')).toBe('Bedrock roof');
+    expect(layerLabel(layers[0], 'end')).toBe('Surface');
   });
 });
